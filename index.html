@@ -1,78 +1,327 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tarjeta Navideña</title>
+  <title>Carta de Amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-red: #8e1418;
+      --paper: #fbf5e6;
+      --ink-red: #8e1418;
+      --ink-dark: #2c1e1e;
+      --env-back: #dcd6ce;
+      --env-front: #ece8e2;
+    }
+
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: radial-gradient(circle at top, #1d4e3a 0%, #0b1d15 70%);
-      color: #fff8e7;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-red);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Caveat', cursive;
     }
 
-    .card {
-      width: 100%;
-      max-width: 420px;
-      padding: 36px 28px;
-      border-radius: 24px;
-      background: rgba(18, 46, 34, 0.92);
-      border: 2px solid #e0be63;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    .scene {
+      position: relative;
+      width: min(100vw, 440px);
+      height: min(100vh, 840px);
+      background: var(--bg-red);
+      overflow: hidden;
+    }
+
+    /* Fondo del sobre */
+    .envelope-back {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46%;
+      background: var(--env-back);
+      clip-path: polygon(0 22%, 50% 0, 100% 22%, 100% 100%, 0 100%);
+      z-index: 1;
+    }
+
+    /* Carta deslizable */
+    .letter-wrapper {
+      position: absolute;
+      left: 50%;
+      top: 24px;
+      width: 88%;
+      transform: translateX(-50%) translateY(0);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+    }
+
+    .letter-wrapper.slid-down {
+      transform: translateX(-50%) translateY(62%);
+    }
+
+    .stamp-card {
+      position: relative;
+      background: var(--paper);
+      padding: 26px 22px 68px;
+      color: var(--ink-dark);
+      /* Borde dentado tipo estampilla */
+      --r: 8px;
+      -webkit-mask:
+        radial-gradient(var(--r) at var(--r) var(--r), transparent 98%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(2 * var(--r)) calc(2 * var(--r)) repeat,
+        linear-gradient(#000, #000) var(--r) var(--r) / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat;
+      mask:
+        radial-gradient(var(--r) at var(--r) var(--r), transparent 98%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(2 * var(--r)) calc(2 * var(--r)) repeat,
+        linear-gradient(#000, #000) var(--r) var(--r) / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat;
+    }
+
+    .title {
+      margin: 0 0 14px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 6.8vw, 32px);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--ink-red);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .to-from {
+      flex: 1;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+
+    .line {
+      display: flex;
+      align-items: baseline;
+      border-bottom: 1.5px solid var(--ink-red);
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+    }
+
+    .line span.label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-red);
+      margin-right: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .photos {
+      display: flex;
+      gap: 6px;
+    }
+
+    .photo-stamp {
+      width: 56px;
+      height: 68px;
+      background: #e9dfd0;
+      border: 2px dashed #b99a8c;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      color: #7c5c52;
       text-align: center;
     }
 
     .badge {
       display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(224, 190, 99, 0.16);
-      color: #ffd97d;
-      font-size: 0.85rem;
+      background: var(--ink-red);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-bottom: 16px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin: 4px auto 10px;
     }
 
-    h1 {
+    .badge-wrap {
+      text-align: center;
+    }
+
+    .greeting {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--ink-red);
+      margin: 2px 0 8px;
+    }
+
+    .body-text {
+      font-size: 21px;
+      line-height: 1.25;
       margin: 0 0 12px;
-      font-size: 2.1rem;
-      color: #ffe299;
     }
 
-    p {
-      margin: 0 0 24px;
-      line-height: 1.6;
-      color: #f4efe2;
-      font-size: 1.05rem;
+    .sign {
+      text-align: center;
+      font-size: 24px;
+      margin: 6px 0 0;
     }
 
-    .footer {
-      font-size: 0.95rem;
-      color: #d8c89c;
-      border-top: 1px solid rgba(224, 190, 99, 0.25);
-      padding-top: 16px;
+    /* Frente del sobre */
+    .envelope-front {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 29%;
+      background: var(--env-front);
+      clip-path: polygon(0 28%, 50% 62%, 100% 28%, 100% 100%, 0 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Sello interactivo (corazón -> pino navideño) */
+    .seal-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 34px;
+      transform: translateX(-50%);
+      width: 84px;
+      height: 84px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      z-index: 4;
+      transition: transform 0.22s ease;
+    }
+
+    .seal-btn:active {
+      transform: translateX(-50%) scale(0.92);
+    }
+
+    .seal-btn svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .mini-stamp {
+      position: absolute;
+      right: 18px;
+      bottom: 22px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px dashed var(--ink-red);
+      color: var(--ink-red);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: rotate(14deg);
+      z-index: 4;
+      pointer-events: none;
+      background: rgba(251, 245, 230, 0.75);
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="badge">Felices Fiestas</div>
-    <h1>¡Feliz Navidad!</h1>
-    <p>
-      Que esta Navidad llene tu hogar de paz, salud, alegría y momentos inolvidables junto a quienes más quieres.
-    </p>
-    <div class="footer">Con cariño, Arcanee78</div>
+  <main class="scene">
+    <div class="envelope-back"></div>
+
+    <div class="letter-wrapper" id="letter">
+      <article class="stamp-card">
+        <h1 class="title">CARTA DE AMOR</h1>
+
+        <div class="meta-row">
+          <div class="to-from">
+            <div class="line"><span class="label">PARA:</span><span>Clara</span></div>
+            <div class="line"><span class="label">DE:</span><span>Allen</span></div>
+          </div>
+          <div class="photos">
+            <div class="photo-stamp">Foto 1</div>
+            <div class="photo-stamp">Foto 2</div>
+          </div>
+        </div>
+
+        <div class="badge-wrap">
+          <span class="badge">telegram @designtekek</span>
+        </div>
+
+        <div class="greeting">Mi amor, Clara</div>
+
+        <p class="body-text">
+          Mi amor, desde que llegaste a mi vida, todo se siente más brillante y lleno de
+          sentido; tu sonrisa me da paz, tu voz me trae alegría y tu presencia hace que
+          cada momento esté completo. Siempre te llevo en mi corazón y, sin importar a
+          dónde nos lleve la vida, mi amor por ti solo crecerá más.
+        </p>
+
+        <p class="sign">—tu pareja, Nombre</p>
+      </article>
+    </div>
+
+    <div class="envelope-front"></div>
+
+    <button class="seal-btn" id="sealBtn" type="button" aria-label="Deslizar carta y cambiar sello">
+      <!-- Estado inicial: sello con corazón -->
+      <svg id="sealHeart" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="#9c1419" stroke="#6c0b0f" stroke-width="4" />
+        <path
+          d="M50 76 C50 76 22 57 22 39 C22 29 30 23 39 23 C45 23 48 27 50 31 C52 27 55 23 61 23 C70 23 78 29 78 39 C78 57 50 76 50 76 Z"
+          fill="#c92a30"
+          stroke="#64090d"
+          stroke-width="2.5"
+        />
+      </svg>
+
+      <!-- Estado al tocar: sello con pino navideño -->
+      <svg id="sealTree" viewBox="0 0 100 100" style="display:none;">
+        <circle cx="50" cy="50" r="44" fill="#9c1419" stroke="#6c0b0f" stroke-width="4" />
+        <polygon points="50,18 54,27 63,27 56,33 59,42 50,36 41,42 44,33 37,27 46,27" fill="#ffd66b" />
+        <polygon points="50,31 28,56 72,56" fill="#2f7d4a" stroke="#1b4d2c" stroke-width="2" />
+        <polygon points="50,45 23,71 77,71" fill="#25693c" stroke="#1b4d2c" stroke-width="2" />
+        <rect x="44" y="71" width="12" height="10" rx="2" fill="#6d3b24" />
+      </svg>
+    </button>
+
+    <div class="mini-stamp">HECHO<br />CON<br />AMOR</div>
   </main>
+
+  <script>
+    const letter = document.getElementById('letter');
+    const sealBtn = document.getElementById('sealBtn');
+    const sealHeart = document.getElementById('sealHeart');
+    const sealTree = document.getElementById('sealTree');
+
+    let isTree = false;
+
+    sealBtn.addEventListener('click', () => {
+      isTree = !isTree;
+      letter.classList.toggle('slid-down', isTree);
+      sealHeart.style.display = isTree ? 'none' : 'block';
+      sealTree.style.display = isTree ? 'block' : 'none';
+    });
+  </script>
 </body>
 </html>
