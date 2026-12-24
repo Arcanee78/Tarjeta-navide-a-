@@ -1,8 +1,4 @@
-¡Ups, perdón! El problema era el max-height: 0 en .letter-slot: al abrir el sobre, el transition: max-height 0.2s ease a 2400px hacía que la carta tardara en mostrarse o quedara cortada en algunos navegadores, y además la solapa abierta (z-index: 1) podía taparla según el apilamiento de capas.
-Ya lo corregí:
- * La carta sí queda 100 % oculta detrás del bolsillo del sobre cuando está cerrado (opacity: 0, visibility: hidden, transform: translateY(140px)).
- * Al tocar la estrella, la carta sube y se ve completa (z-index: 10), con el modal de deseos, la cajita que explota con pétalos de flores, el ramo dibujado y 1000015466.png.
-<!DOCTYPE html>
+
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
