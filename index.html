@@ -49,47 +49,68 @@
     .scene {
       position: relative;
       width: min(100vw, 440px);
-      min-height: min(100vh, 860px);
+      min-height: 100vh;
       background: var(--bg-red);
       overflow: hidden;
       perspective: 1100px;
-      padding-bottom: 36px;
+      padding-bottom: 128px;
     }
 
     .envelope-back {
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      bottom: 5%;
-      height: 52%;
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      width: min(88vw, 388px);
+      height: 300px;
       background: var(--env-back);
-      border-radius: 12px;
+      border-radius: 14px;
       z-index: 1;
       box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .letter-slot {
+      position: relative;
+      margin: 26px auto 0;
+      width: min(86vw, 378px);
+      overflow: hidden;
+      border-radius: 10px 10px 0 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .scene.open .letter-slot {
+      overflow: visible;
+      z-index: 6;
+      pointer-events: auto;
     }
 
     .letter-wrapper {
-      position: relative;
-      margin: 28px auto 120px;
-      width: 86%;
-      transform: translateY(34%) scale(0.95);
-      opacity: 0.92;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-      z-index: 2;
-      pointer-events: none;
+      width: 100%;
+      transform: translateY(105%) scale(0.96);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease,
+        visibility 0s linear 0.8s;
     }
 
     .scene.open .letter-wrapper {
       transform: translateY(0) scale(1);
       opacity: 1;
-      z-index: 4;
-      pointer-events: auto;
+      visibility: visible;
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease,
+        visibility 0s linear 0s;
     }
 
     .stamp-card {
       position: relative;
       background: var(--paper);
-      padding: 20px 18px 24px;
+      padding: 20px 18px 26px;
       color: var(--ink-dark);
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
       --r: 8px;
@@ -219,9 +240,10 @@
       color: var(--ink-dark);
     }
 
+    /* Obsequio extra: cajita a punto de explotar + ramo dibujado */
     .gift-box {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1.5px dashed rgba(142, 20, 24, 0.35);
       text-align: center;
       display: none;
@@ -237,51 +259,128 @@
       font-size: 10px;
       font-weight: 700;
       color: var(--ink-red);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       letter-spacing: 0.6px;
+    }
+
+    .gift-stage {
+      position: relative;
+      background: #fffaf0;
+      border: 1.5px solid rgba(142, 20, 24, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      min-height: 165px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .boom-box-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      width: 118px;
+      height: 118px;
+      position: relative;
+      animation: preExplode 0.38s infinite ease-in-out;
+    }
+
+    .boom-box-btn.exploded {
+      display: none;
+    }
+
+    .boom-caption {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-red);
+      margin-top: 4px;
+    }
+
+    .bouquet-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .bouquet-wrap.show {
+      display: flex;
+      animation: bouquetPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .bouquet-wrap svg {
+      width: 175px;
+      height: auto;
+      filter: drop-shadow(0 8px 14px rgba(142, 20, 24, 0.16));
+    }
+
+    .bouquet-note {
+      font-size: 21px;
+      color: var(--ink-red);
+      margin-top: 4px;
     }
 
     .gift-box img {
       width: 100%;
-      max-height: 280px;
+      max-height: 270px;
       object-fit: cover;
       border-radius: 8px;
       border: 2px solid var(--gold);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
     }
 
+    @keyframes preExplode {
+      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      20% { transform: translate(-3px, -2px) rotate(-4deg) scale(1.06); }
+      40% { transform: translate(3px, 1px) rotate(4deg) scale(1.1); }
+      60% { transform: translate(-2px, 2px) rotate(-3deg) scale(1.07); }
+      80% { transform: translate(2px, -2px) rotate(3deg) scale(1.12); }
+    }
+
+    @keyframes bouquetPop {
+      0% { opacity: 0; transform: scale(0.35) translateY(26px); }
+      70% { opacity: 1; transform: scale(1.08) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
     .envelope-front {
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      bottom: 5%;
-      height: 31%;
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      width: min(88vw, 388px);
+      height: 190px;
       background: var(--env-front);
       clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
-      border-bottom-left-radius: 12px;
-      border-bottom-right-radius: 12px;
-      z-index: 3;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      z-index: 4;
       pointer-events: none;
     }
 
     .envelope-flap {
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      bottom: 23%;
-      height: 23%;
+      position: fixed;
+      left: 50%;
+      bottom: 145px;
+      transform: translateX(-50%) rotateX(0deg);
+      transform-origin: top center;
+      width: min(88vw, 388px);
+      height: 155px;
       background: var(--env-flap);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transform: rotateX(0deg);
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.3s;
-      z-index: 5;
+      z-index: 7;
       pointer-events: none;
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
     }
 
     .scene.open .envelope-flap {
-      transform: rotateX(175deg);
+      transform: translateX(-50%) rotateX(175deg);
       z-index: 1;
     }
 
@@ -428,43 +527,92 @@
   <main class="scene" id="scene">
     <div class="envelope-back"></div>
 
-    <div class="letter-wrapper" id="letter">
-      <article class="stamp-card">
-        <h1 class="title">FELIZ NAVIDAD</h1>
+    <div class="letter-slot">
+      <div class="letter-wrapper" id="letter">
+        <article class="stamp-card">
+          <h1 class="title">FELIZ NAVIDAD</h1>
 
-        <div class="meta-row">
-          <div class="to-from">
-            <div class="line"><span class="label">PARA:</span><span>Hannie</span></div>
-            <div class="line"><span class="label">DE:</span><span>Chan</span></div>
+          <div class="meta-row">
+            <div class="to-from">
+              <div class="line"><span class="label">PARA:</span><span>Hannie</span></div>
+              <div class="line"><span class="label">DE:</span><span>Chan</span></div>
+            </div>
           </div>
-        </div>
 
-        <div class="badge-wrap">
-          <button class="wish-btn" id="openWishBtn" type="button">✦ pide un deseo, Hannie</button>
-        </div>
+          <div class="badge-wrap">
+            <button class="wish-btn" id="openWishBtn" type="button">✦ pide un deseo, Hannie</button>
+          </div>
 
-        <div class="greeting">Feliz Navidad, Hannie</div>
+          <div class="greeting">Feliz Navidad, Hannie</div>
 
-        <p class="body-text">
-          Feliz Navidad, Hannie. No he tenido oportunidad de convivir mucho contigo, pero lo
-          poco que hemos interactuado me has agradado muchísimo. Ojalá estas fiestas te traigan
-          calma, risas sinceras y días ligeros; aquí siempre encontrarás una amistad tranquila,
-          respetuosa y dispuesta a escucharte.
-        </p>
+          <p class="body-text">
+            Feliz Navidad, Hannie. No he tenido oportunidad de convivir mucho contigo, pero lo
+            poco que hemos interactuado me has agradado muchísimo. Ojalá estas fiestas te traigan
+            calma, risas sinceras y días ligeros; aquí siempre encontrarás una amistad tranquila,
+            respetuosa y dispuesta a escucharte.
+          </p>
 
-        <p class="sign">—Chan</p>
+          <p class="sign">—Chan</p>
 
-        <div class="reply-box" id="replyBox">
-          <div class="reply-tag">Deseo y nota navideña de Hannie</div>
-          <p class="reply-line" id="savedWish"></p>
-          <p class="reply-line" id="savedNote"></p>
-        </div>
+          <div class="reply-box" id="replyBox">
+            <div class="reply-tag">Deseo y nota navideña de Hannie</div>
+            <p class="reply-line" id="savedWish"></p>
+            <p class="reply-line" id="savedNote"></p>
+          </div>
 
-        <div class="gift-box" id="giftBox">
-          <div class="gift-label">OBSEQUIO EXTRA PARA HANNIE</div>
-          <img src="1000015466.png" alt="Obsequio navideño de Chan para Hannie" />
-        </div>
-      </article>
+          <div class="gift-box" id="giftBox">
+            <div class="gift-label">OBSEQUIO EXTRA PARA HANNIE</div>
+
+            <div class="gift-stage">
+              <button class="boom-box-btn" id="boomBoxBtn" type="button" aria-label="Explotar cajita de regalo">
+                <svg viewBox="0 0 120 120">
+                  <!-- Chispas alrededor de la caja a punto de explotar -->
+                  <path d="M18 28 L24 22 M96 24 L104 30 M12 66 L20 66 M102 64 L110 64" stroke="#f5c85c" stroke-width="3" stroke-linecap="round" />
+                  <!-- Moño -->
+                  <path d="M60 32 C48 16 32 22 44 35 C50 38 56 36 60 32 Z" fill="#ffd66b" stroke="#8e1418" stroke-width="2" />
+                  <path d="M60 32 C72 16 88 22 76 35 C70 38 64 36 60 32 Z" fill="#ffd66b" stroke="#8e1418" stroke-width="2" />
+                  <!-- Tapa inflada -->
+                  <rect x="20" y="34" width="80" height="20" rx="6" fill="#c92a30" stroke="#64090d" stroke-width="2.5" />
+                  <rect x="54" y="34" width="12" height="20" fill="#ffd66b" />
+                  <!-- Cuerpo de la caja -->
+                  <rect x="26" y="54" width="68" height="50" rx="6" fill="#a6191f" stroke="#64090d" stroke-width="2.5" />
+                  <rect x="54" y="54" width="12" height="50" fill="#ffd66b" />
+                  <!-- Carita de tensión -->
+                  <circle cx="43" cy="80" r="3" fill="#fff8e6" />
+                  <circle cx="77" cy="80" r="3" fill="#fff8e6" />
+                  <circle cx="60" cy="88" r="4.5" fill="#2c1e1e" />
+                </svg>
+                <div class="boom-caption">¡A punto de explotar! Toca</div>
+              </button>
+
+              <div class="bouquet-wrap" id="bouquetWrap">
+                <svg viewBox="0 0 200 190">
+                  <!-- Tallos y hojas -->
+                  <path d="M100 175 L82 95 M100 175 L100 84 M100 175 L118 95" stroke="#2f7d4a" stroke-width="5" stroke-linecap="round" />
+                  <ellipse cx="72" cy="118" rx="18" ry="8" transform="rotate(-28 72 118)" fill="#3b945a" />
+                  <ellipse cx="128" cy="118" rx="18" ry="8" transform="rotate(28 128 118)" fill="#3b945a" />
+                  <!-- Flores dibujadas -->
+                  <g fill="#e64857" stroke="#8e1418" stroke-width="2">
+                    <circle cx="76" cy="72" r="14" />
+                    <circle cx="92" cy="60" r="14" />
+                    <circle cx="108" cy="60" r="14" />
+                    <circle cx="124" cy="72" r="14" />
+                    <circle cx="100" cy="78" r="16" fill="#ff7582" />
+                  </g>
+                  <circle cx="100" cy="78" r="6" fill="#ffd66b" />
+                  <!-- Envoltura del ramo -->
+                  <polygon points="58,108 142,108 118,176 82,176" fill="#f7e3c4" stroke="#b87b14" stroke-width="2.5" />
+                  <!-- Listón -->
+                  <path d="M84 134 Q100 144 116 134" fill="none" stroke="#c92a30" stroke-width="6" stroke-linecap="round" />
+                </svg>
+                <div class="bouquet-note">✦ Un ramo de flores para ti, Hannie ✦</div>
+              </div>
+            </div>
+
+            <img src="1000015466.png" alt="Obsequio navideño para Hannie" />
+          </div>
+        </article>
+      </div>
     </div>
 
     <div class="envelope-front"></div>
@@ -496,13 +644,13 @@
   <div class="wish-modal" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
     <div class="wish-card">
       <h2 id="wishTitle">✦ Pide un deseo, Hannie</h2>
-      <p>Deja tu deseo y un mensaje bonito de Navidad para Chan.</p>
+      <p>Deja tu deseo y un mensaje bonito de Navidad para este detalle.</p>
 
       <label class="field-label" for="wishInput">Tu deseo</label>
       <textarea id="wishInput" placeholder="Escribe tu deseo aquí..."></textarea>
 
-      <label class="field-label" for="noteInput">Mensaje navideño para Chan</label>
-      <textarea id="noteInput">Feliz Navidad, Chan. Eres un chico increíble, gracias por tu detalle y por tanta buena vibra.</textarea>
+      <label class="field-label" for="noteInput">Mensaje navideño</label>
+      <textarea id="noteInput">Feliz Navidad. Eres un chico increíble, gracias por este detalle y por tanta buena vibra.</textarea>
 
       <div class="wish-actions">
         <button class="close-wish-btn" id="closeWishBtn" type="button">Cerrar</button>
@@ -527,6 +675,8 @@
     const savedWish = document.getElementById('savedWish');
     const savedNote = document.getElementById('savedNote');
     const giftBox = document.getElementById('giftBox');
+    const boomBoxBtn = document.getElementById('boomBoxBtn');
+    const bouquetWrap = document.getElementById('bouquetWrap');
 
     const canvas = document.getElementById('fxCanvas');
     const ctx = canvas.getContext('2d');
@@ -535,6 +685,7 @@
     let audioCtx = null;
     let particles = [];
     let shootingStars = [];
+    let boomTimer = null;
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -599,6 +750,15 @@
       }
     }
 
+    function explodeGiftBox() {
+      if (boomBoxBtn.classList.contains('exploded')) return;
+      clearTimeout(boomTimer);
+      boomBoxBtn.classList.add('exploded');
+      bouquetWrap.classList.add('show');
+      playStarChime();
+      spawnFireworks();
+    }
+
     function animateFx() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -657,13 +817,18 @@
       wishModal.classList.remove('active');
     });
 
+    boomBoxBtn.addEventListener('click', explodeGiftBox);
+
     sendWishBtn.addEventListener('click', () => {
       const wishText = wishInput.value.trim() || 'Mucha paz, salud y alegría este año.';
-      const noteText = noteInput.value.trim() || 'Feliz Navidad, Chan. Eres un chico increíble.';
+      const noteText = noteInput.value.trim() || 'Feliz Navidad. Eres un chico increíble.';
 
-      savedWish.textContent = `✦ Deseo: "${wishText}"`;
-      savedNote.textContent = `🎄 Para Chan: "${noteText}"`;
+      savedWish.textContent = `✦ Deseo de Hannie: "${wishText}"`;
+      savedNote.textContent = `🎄 Nota navideña: "${noteText}"`;
       replyBox.classList.add('show');
+
+      boomBoxBtn.classList.remove('exploded');
+      bouquetWrap.classList.remove('show');
 
       wishModal.classList.remove('active');
       playStarChime();
@@ -672,6 +837,7 @@
       setTimeout(() => {
         giftBox.classList.add('show');
         giftBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        boomTimer = setTimeout(explodeGiftBox, 1600);
       }, 450);
     });
   </script>
