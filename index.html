@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carta de Navidad — Zev</title>
+  <title>Feliz Navidad, Zev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --vamp-bg: #2b0408;
-      --vamp-deep: #140103;
-      --paper: #f6efe2;
-      --ink-red: #6d0b14;
-      --ink-dark: #251618;
-      --env-back: #3c0a10;
-      --env-front: #520d16;
-      --env-flap: #460b13;
+      --bg-red: #8e1418;
+      --paper: #fbf5e6;
+      --ink-red: #8e1418;
+      --ink-dark: #2c1e1e;
+      --env-back: #cfc8be;
+      --env-front: #f2eee8;
+      --env-flap: #e4ddd3;
       --gold: #f5c85c;
     }
 
@@ -24,13 +26,9 @@
       padding: 0;
       width: 100%;
       min-height: 100vh;
-      background-color: #140103;
-      background-image:
-        radial-gradient(circle at 50% 18%, rgba(168, 16, 34, 0.38), transparent 58%),
-        linear-gradient(180deg, var(--vamp-bg) 0%, var(--vamp-deep) 100%);
-      font-family: "Bradley Hand", "Comic Sans MS", "Segoe Print", cursive, sans-serif;
+      background-color: #8e1418;
+      font-family: 'Caveat', cursive;
       overflow-x: hidden;
-      color: var(--paper);
     }
 
     #fxCanvas {
@@ -44,16 +42,16 @@
 
     .wrap {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       margin: 0 auto;
-      padding: 22px 14px 56px;
+      padding: 20px 14px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
-    /* Carta oculta hasta abrir el sobre */
+    /* Carta: oculta cuando el sobre está cerrado */
     .letter-panel {
       display: none;
       width: 100%;
@@ -62,29 +60,27 @@
 
     .wrap.open .letter-panel {
       display: block;
-      animation: riseLetter 0.55s ease forwards;
+      animation: riseLetter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes riseLetter {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(36px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .stamp-card {
       background: var(--paper);
-      padding: 22px 19px 26px;
+      padding: 20px 18px 24px;
       color: var(--ink-dark);
-      border-radius: 14px;
-      border: 1.5px solid rgba(245, 200, 92, 0.55);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.62);
+      border-radius: 12px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
     }
 
     .title {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       text-align: center;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 28px;
-      letter-spacing: 1px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
       color: var(--ink-red);
     }
 
@@ -93,11 +89,11 @@
       border-bottom: 1.5px solid var(--ink-red);
       padding-bottom: 2px;
       margin-bottom: 6px;
-      font-size: 20px;
+      font-size: 22px;
     }
 
     .line span.label {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: 'Montserrat', sans-serif;
       font-size: 10px;
       font-weight: 700;
       color: var(--ink-red);
@@ -105,148 +101,118 @@
       align-self: center;
     }
 
+    .badge-wrap { text-align: center; margin: 10px 0; }
+
+    .wish-btn {
+      background: var(--ink-red);
+      color: #fff8e6;
+      border: 1.5px solid var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
     .greeting {
       text-align: center;
-      font-size: 28px;
+      font-size: 31px;
       font-weight: 700;
       color: var(--ink-red);
-      margin: 10px 0 8px;
+      margin: 4px 0;
     }
 
     .body-text {
-      font-size: 18px;
-      line-height: 1.38;
-      margin: 0 0 11px;
+      font-size: 20px;
+      line-height: 1.25;
+      margin: 0 0 8px;
     }
 
     .sign {
       text-align: right;
-      font-size: 21px;
-      font-weight: 700;
+      font-size: 22px;
       color: var(--ink-red);
-      margin: 8px 0 10px;
+      margin: 0;
     }
 
-    .ps-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(109, 11, 20, 0.08);
-      border-left: 3px solid var(--ink-red);
-      font-size: 17px;
-      line-height: 1.35;
+    .ps-text {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(142, 20, 24, 0.25);
+      font-size: 18.5px;
+      line-height: 1.24;
+      color: var(--ink-dark);
     }
 
-    .actions-row {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .last-wish-btn {
-      background: linear-gradient(135deg, #4b050d, #8d0d1c);
-      color: #fff3d1;
-      border: 1.5px solid var(--gold);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .secret-box {
+    .reply-box, .gift-box {
       display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #1d0407;
-      border: 1.5px solid rgba(245, 200, 92, 0.65);
-      color: #fff6e0;
-    }
-
-    .secret-box.show { display: block; }
-
-    .magic-text {
-      font-size: 19px;
-      line-height: 1.42;
-      margin: 0 0 12px;
-      white-space: pre-wrap;
-    }
-
-    .orange-wish-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(245, 200, 92, 0.14);
-      border: 1.5px dashed var(--gold);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: #ffe8a3;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .drop-stage {
-      display: none;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(245, 200, 92, 0.45);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px dashed rgba(142, 20, 24, 0.35);
       text-align: center;
     }
 
-    .drop-stage.show { display: block; }
+    .reply-box.show, .gift-box.show { display: block; }
 
-    .drop-items {
+    .gift-stage {
+      background: #fffaf0;
+      border: 1.5px solid rgba(142, 20, 24, 0.22);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .boom-box-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      animation: preExplode 0.36s infinite ease-in-out;
+    }
+
+    .boom-box-btn.exploded { display: none; }
+
+    .bouquet-wrap { display: none; }
+    .bouquet-wrap.show { display: block; animation: popIn 0.5s ease forwards; }
+
+    .drop-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 18px;
-      margin-bottom: 8px;
+      gap: 16px;
+      margin-top: 8px;
     }
 
-    .drop-item {
-      animation: fallBounce 0.75s ease both;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .drop-item:nth-child(2) { animation-delay: 0.18s; }
-
-    @keyframes fallBounce {
-      0% { opacity: 0; transform: translateY(-70px) scale(0.75); }
-      70% { opacity: 1; transform: translateY(8px) scale(1.05); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .medal-badge {
-      margin-top: 4px;
+    .medal-pill {
       background: linear-gradient(135deg, #ffd66b, #c98d1a);
-      color: #240508;
-      font-family: Arial, Helvetica, sans-serif;
+      color: #2c1e1e;
+      font-family: 'Montserrat', sans-serif;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
     }
 
+    @keyframes preExplode {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.1) rotate(4deg); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.6); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Sobre cerrado bien visible al cargar */
     .envelope-stage {
       position: relative;
       width: 100%;
-      height: 315px;
-      margin-top: 24px;
+      height: 310px;
+      margin-top: 28px;
     }
 
     .wrap.open .envelope-stage {
-      height: 120px;
+      height: 190px;
       margin-top: 0;
     }
 
@@ -254,9 +220,8 @@
       position: absolute;
       inset: 56px 0 0;
       background: var(--env-back);
-      border: 1.5px solid rgba(245, 200, 92, 0.35);
       border-radius: 14px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.35);
     }
 
     .wrap.open .envelope-back { inset: 0; }
@@ -267,16 +232,21 @@
       height: 155px;
       background: var(--env-flap);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.55s ease;
       z-index: 3;
       pointer-events: none;
     }
 
-    .wrap.open .envelope-flap { display: none; }
+    .wrap.open .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
 
     .envelope-front {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      height: 198px;
+      height: 195px;
       background: var(--env-front);
       clip-path: polygon(0 0, 50% 38%, 100% 0, 100% 100%, 0 100%);
       border-radius: 0 0 14px 14px;
@@ -284,38 +254,77 @@
       pointer-events: none;
     }
 
-    .wrap.open .envelope-front { display: none; }
-
     .seal-btn {
       position: absolute;
       left: 50%;
       top: 198px;
       transform: translate(-50%, -50%);
-      width: 104px;
-      height: 104px;
+      width: 92px;
+      height: 92px;
       border: none;
       background: transparent;
       cursor: pointer;
-      z-index: 20;
-      touch-action: manipulation;
+      z-index: 6;
     }
 
-    .wrap.open .seal-btn {
-      top: 60px;
-      width: 72px;
-      height: 72px;
-    }
-
-    .star-blink {
-      opacity: 1;
-    }
+    .wrap.open .seal-btn { top: 120px; }
 
     .hint {
       text-align: center;
-      color: #f6d5d9;
-      font-family: Arial, Helvetica, sans-serif;
+      color: #fff8e6;
+      font-family: 'Montserrat', sans-serif;
       font-size: 12px;
     }
+
+    .wish-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .wish-modal.active { display: flex; }
+
+    .wish-card {
+      width: 100%;
+      max-width: 360px;
+      background: #220b0e;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      color: #fff8e6;
+      text-align: center;
+    }
+
+    .wish-card textarea {
+      width: 100%;
+      min-height: 68px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .wish-actions { display: flex; gap: 10px; }
+    .wish-actions button {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .send-wish-btn { background: var(--gold); color: #2c1e1e; }
+    .close-wish-btn { background: rgba(255, 255, 255, 0.18); color: #fff; }
   </style>
 </head>
 <body>
@@ -324,77 +333,69 @@
   <div class="wrap" id="wrap">
     <section class="letter-panel" id="letter">
       <article class="stamp-card">
-        <h1 class="title">CARTA DE NAVIDAD</h1>
+        <h1 class="title">FELIZ NAVIDAD</h1>
         <div class="line"><span class="label">PARA:</span><span>Zev</span></div>
         <div class="line"><span class="label">DE:</span><span>Remy</span></div>
 
-        <div class="greeting">Zev,</div>
+        <div class="badge-wrap">
+          <button class="wish-btn" id="openWishBtn" type="button">✦ One last wish, Zev</button>
+        </div>
 
+        <div class="greeting">Feliz Navidad, Zev</div>
         <p class="body-text">
           No soy precisamente de los que encuentran grandes motivos para celebrar una fecha solo porque así lo marca el calendario, pero supongo que hay personas que hacen que cualquier día termine teniendo algo especial.
         </p>
-
         <p class="body-text">
           Este año tuvo de todo un poco, días buenos, otros no tanto, cambios inesperados y situaciones que seguramente ninguno tenía contempladas. Entre todo eso, me alegra haber coincidido contigo. Quizá no siempre hablamos tanto como deberíamos, o nuestras conversaciones aparecen en los momentos menos pensados, pero nunca ha hecho falta demasiado para pasar un buen rato contigo.
         </p>
-
         <p class="body-text">
           Quiero que sepas que aprecio mucho la amistad que hemos construido. Eres de esas personas con las que resulta sencillo compartir cualquier tontería, hablar de cosas serias o simplemente dejar que el tiempo pase entre una conversación y otra. Y aunque no sea de decir estas cosas constantemente, valoro que sigas formando parte de mis días.
         </p>
-
         <p class="body-text">
           Espero que esta Navidad te encuentre rodeado de personas que te hagan bien, que tengas motivos suficientes para reírte, proyectos que te entusiasmen y muchas cosas buenas por delante. Te deseo tranquilidad, buenos momentos y, sobre todo, que el próximo año venga con menos complicaciones. Tampoco estaría mal que el universo dejara de improvisar tanto.
         </p>
-
         <p class="body-text">
           Feliz Navidad, Zev. Gracias por tu amistad y por las coincidencias que terminaron convirtiéndose en algo que vale la pena conservar.
         </p>
-
         <p class="sign">— Remy.</p>
-
-        <div class="ps-box">
+        <p class="ps-text">
           <strong>P. D.</strong> No te emociones, Zev. Que hoy me haya puesto sentimental no significa que me caigas mejor; sigues siendo igual de insoportable que cuando te conocí. Aunque, por alguna razón que todavía no pienso investigar, aquí seguimos. Qué mala suerte la mía.
+        </p>
+
+        <div class="reply-box" id="replyBox">
+          <p id="savedWish" style="margin:0 0 4px;font-size:19px;"></p>
+          <p id="savedNote" style="margin:0;font-size:19px;"></p>
         </div>
 
-        <div class="actions-row">
-          <button class="last-wish-btn" id="lastWishBtn" type="button">✦ One last wish</button>
-        </div>
-
-        <div class="secret-box" id="secretBox">
-          <p class="magic-text" id="magicText"></p>
-
-          <button class="orange-wish-btn" id="orangeWishBtn" type="button">
-            <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
-              <circle cx="32" cy="34" r="24" fill="#ff7b1c" stroke="#9e3900" stroke-width="2.5" />
-              <path d="M32 10 C34 4, 41 4, 40 10" fill="none" stroke="#2f7d4a" stroke-width="3.5" stroke-linecap="round" />
-              <path d="M18 25 L28 30 M46 25 L36 30" stroke="#2b0408" stroke-width="3.2" stroke-linecap="round" />
-              <circle cx="24" cy="34" r="2.8" fill="#2b0408" />
-              <circle cx="40" cy="34" r="2.8" fill="#2b0408" />
-              <path d="M23 45 Q32 40 41 45" fill="none" stroke="#2b0408" stroke-width="3" stroke-linecap="round" />
-            </svg>
-            <span>pide un deseo</span>
-          </button>
-
-          <div class="drop-stage" id="dropStage">
-            <div class="drop-items">
-              <div class="drop-item">
-                <svg width="62" height="62" viewBox="0 0 64 64" aria-label="Mandarina">
-                  <circle cx="32" cy="35" r="21" fill="#ff9f1c" stroke="#b85d00" stroke-width="2.5" />
-                  <path d="M32 14 Q36 6 44 10 Q38 16 32 14 Z" fill="#3a9d5d" />
-                  <path d="M22 28 Q32 22 42 28" fill="none" stroke="#ffd166" stroke-width="2" opacity="0.7" />
+        <div class="gift-box" id="giftBox">
+          <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;color:#8e1418;margin-bottom:8px;">
+            DETALLE EXTRA DE REMY PARA ZEV
+          </div>
+          <div class="gift-stage" id="giftStage">
+            <button class="boom-box-btn" id="boomBoxBtn" type="button">
+              <svg width="96" height="96" viewBox="0 0 120 120" aria-label="Naranja de pocos amigos">
+                <circle cx="60" cy="62" r="38" fill="#ff7b1c" stroke="#9e3900" stroke-width="4" />
+                <path d="M60 24 C63 14, 74 14, 72 24" fill="none" stroke="#2f7d4a" stroke-width="5" stroke-linecap="round" />
+                <path d="M38 48 L54 56 M82 48 L66 56" stroke="#2c1e1e" stroke-width="5" stroke-linecap="round" />
+                <circle cx="48" cy="62" r="4.5" fill="#2c1e1e" />
+                <circle cx="72" cy="62" r="4.5" fill="#2c1e1e" />
+                <path d="M46 78 Q60 70 74 78" fill="none" stroke="#2c1e1e" stroke-width="4.5" stroke-linecap="round" />
+              </svg>
+              <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;color:#8e1418;">Pide un deseo · Toca</div>
+            </button>
+            <div class="bouquet-wrap" id="bouquetWrap">
+              <div class="drop-row">
+                <svg width="78" height="78" viewBox="0 0 80 80" aria-label="Mandarina">
+                  <circle cx="40" cy="44" r="26" fill="#ff9f1c" stroke="#b85d00" stroke-width="3" />
+                  <path d="M40 18 Q46 8 56 13 Q48 21 40 18 Z" fill="#3a9d5d" />
                 </svg>
-                <div class="medal-badge">Mandarina</div>
-              </div>
-
-              <div class="drop-item">
-                <svg width="64" height="64" viewBox="0 0 64 64" aria-label="Medalla">
-                  <polygon points="18,4 30,4 34,24 22,24" fill="#8d0d1c" />
-                  <polygon points="46,4 34,4 30,24 42,24" fill="#6d0b14" />
-                  <circle cx="32" cy="41" r="18" fill="#ffd66b" stroke="#9e6708" stroke-width="2.8" />
-                  <circle cx="32" cy="41" r="13" fill="none" stroke="#c98d1a" stroke-width="1.5" />
+                <svg width="78" height="78" viewBox="0 0 80 80" aria-label="Medalla">
+                  <polygon points="22,6 36,6 42,30 28,30" fill="#8e1418" />
+                  <polygon points="58,6 44,6 38,30 52,30" fill="#6d0b14" />
+                  <circle cx="40" cy="51" r="22" fill="#ffd66b" stroke="#9e6708" stroke-width="3.5" />
                 </svg>
-                <div class="medal-badge">1# al más perezoso</div>
               </div>
+              <div class="medal-pill">Mandarina · 1# al más perezoso</div>
             </div>
           </div>
         </div>
@@ -406,209 +407,153 @@
       <div class="envelope-flap"></div>
       <div class="envelope-front"></div>
 
-      <button class="seal-btn" id="sealBtn" type="button" aria-label="Abrir carta de Zev">
-        <svg viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="44" fill="#2b0408" stroke="#f5c85c" stroke-width="3.5" />
-          <g class="star-blink">
-            <polygon
-              points="50,16 59,37 82,39 64,54 70,77 50,65 30,77 36,54 18,39 41,37"
-              fill="#ffd66b"
-              stroke="#fff3b0"
-              stroke-width="2"
-            />
-          </g>
+      <button class="seal-btn" id="sealBtn" type="button" aria-label="Abrir sobre">
+        <svg id="sealStar" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="44" fill="#9c1419" stroke="#f5c85c" stroke-width="3.5" />
+          <polygon points="50,18 59,38 81,40 64,55 69,77 50,65 31,77 36,55 19,40 41,38" fill="#ffd66b" />
+        </svg>
+        <svg id="sealTree" viewBox="0 0 100 100" style="display:none;">
+          <circle cx="50" cy="50" r="44" fill="#9c1419" stroke="#f5c85c" stroke-width="3.5" />
+          <polygon points="50,28 28,56 72,56" fill="#2f7d4a" />
+          <polygon points="50,45 22,72 78,72" fill="#25693c" />
+          <rect x="44" y="72" width="12" height="10" fill="#6d3b24" />
         </svg>
       </button>
     </div>
 
-    <div class="hint" id="hint">Toca la estrella parpadeante para abrir la carta</div>
+    <div class="hint" id="hint">Toca la estrella para abrir el sobre</div>
+  </div>
+
+  <div class="wish-modal" id="wishModal">
+    <div class="wish-card">
+      <h2 style="margin:0 0 10px;color:#f5c85c;">✦ One last wish, Zev</h2>
+      <textarea id="wishInput" placeholder="Escribe tu deseo..."></textarea>
+      <textarea id="noteInput">Y hablando en serio, me alegra que nuestros caminos se hayan cruzado. No soy de decir estas cosas a menudo, pero te tengo un aprecio enorme y espero que la vida te devuelva un poco de todo lo bueno que das, no pierdas esa manera tan tuya de hacer más llevaderos los días, aunque a veces seas un dolor de cabeza, supongo que no todo puede ser perfecto.</textarea>
+      <div class="wish-actions">
+        <button class="close-wish-btn" id="closeWishBtn" type="button">Cerrar</button>
+        <button class="send-wish-btn" id="sendWishBtn" type="button">Mandar deseo</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    (function () {
-      var wrap = document.getElementById('wrap');
-      var letter = document.getElementById('letter');
-      var sealBtn = document.getElementById('sealBtn');
-      var hint = document.getElementById('hint');
-      var lastWishBtn = document.getElementById('lastWishBtn');
-      var secretBox = document.getElementById('secretBox');
-      var magicText = document.getElementById('magicText');
-      var orangeWishBtn = document.getElementById('orangeWishBtn');
-      var dropStage = document.getElementById('dropStage');
+    const wrap = document.getElementById('wrap');
+    const sealBtn = document.getElementById('sealBtn');
+    const sealStar = document.getElementById('sealStar');
+    const sealTree = document.getElementById('sealTree');
+    const hint = document.getElementById('hint');
+    const openWishBtn = document.getElementById('openWishBtn');
+    const wishModal = document.getElementById('wishModal');
+    const closeWishBtn = document.getElementById('closeWishBtn');
+    const sendWishBtn = document.getElementById('sendWishBtn');
+    const wishInput = document.getElementById('wishInput');
+    const noteInput = document.getElementById('noteInput');
+    const replyBox = document.getElementById('replyBox');
+    const savedWish = document.getElementById('savedWish');
+    const savedNote = document.getElementById('savedNote');
+    const giftBox = document.getElementById('giftBox');
+    const giftStage = document.getElementById('giftStage');
+    const boomBoxBtn = document.getElementById('boomBoxBtn');
+    const bouquetWrap = document.getElementById('bouquetWrap');
 
-      var canvas = document.getElementById('fxCanvas');
-      var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let isOpen = false, audioCtx = null, particles = [], petals = [];
 
-      var isOpen = false;
-      var audioCtx = null;
-      var stars = [];
-      var sparkles = [];
-      var typingTimer = null;
+    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    resize(); addEventListener('resize', resize);
 
-      var SERIOUS_MESSAGE =
-        'Y hablando en serio, me alegra que nuestros caminos se hayan cruzado. No soy de decir estas cosas a menudo, pero te tengo un aprecio enorme y espero que la vida te devuelva un poco de todo lo bueno que das, no pierdas esa manera tan tuya de hacer más llevaderos los días, aunque a veces seas un dolor de cabeza, supongo que no todo puede ser perfecto.';
+    function playStarChime() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      [1046.5, 1318.5, 1567.98, 2093.0].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const t = now + i * 0.065;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.09, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t); osc.stop(t + 0.58);
+      });
+    }
 
-      function resize() {
-        if (!canvas) return;
-        canvas.width = window.innerWidth || document.documentElement.clientWidth || 360;
-        canvas.height = window.innerHeight || document.documentElement.clientHeight || 640;
+    function spawnBurst() {
+      const rect = giftStage.getBoundingClientRect();
+      const ox = rect.width ? rect.left + rect.width / 2 : innerWidth / 2;
+      const oy = rect.height ? rect.top + rect.height / 2 : innerHeight / 2;
+      const colors = ['#ffd66b', '#ff6b6b', '#7be3b5', '#8ec5ff'];
+      for (let i = 0; i < 65; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5;
+        particles.push({ x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: colors[i % 4] });
       }
-      resize();
-      window.addEventListener('resize', resize);
-
-      function playSparkleChime() {
-        try {
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          var now = audioCtx.currentTime;
-          var notes = [1318.5, 1567.98, 2093.0, 2637.02, 3135.96];
-          for (var i = 0; i < notes.length; i++) {
-            var osc = audioCtx.createOscillator();
-            var gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            var t = now + i * 0.055;
-            osc.frequency.setValueAtTime(notes[i], t);
-            gain.gain.setValueAtTime(0.0001, t);
-            gain.gain.exponentialRampToValueAtTime(0.075, t + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(t);
-            osc.stop(t + 0.5);
-          }
-        } catch (e) {}
+      const pColors = ['#ff758f', '#ff4d6d', '#ffb3c1', '#ffd6e0'];
+      for (let i = 0; i < 40; i++) {
+        petals.push({
+          x: ox + (Math.random() - 0.5) * 50,
+          y: oy,
+          vx: (Math.random() - 0.5) * 5,
+          vy: -2 - Math.random() * 4,
+          rot: Math.random() * 6,
+          life: 1,
+          c: pColors[i % 4]
+        });
       }
+    }
 
-      function drawStar(x, y, spikes, outerR, innerR, color, alpha) {
-        if (!ctx) return;
-        var rot = Math.PI / 2 * 3;
-        var step = Math.PI / spikes;
-        ctx.save();
-        ctx.globalAlpha = Math.max(alpha, 0);
-        ctx.beginPath();
-        ctx.moveTo(x, y - outerR);
-        for (var i = 0; i < spikes; i++) {
-          ctx.lineTo(x + Math.cos(rot) * outerR, y + Math.sin(rot) * outerR);
-          rot += step;
-          ctx.lineTo(x + Math.cos(rot) * innerR, y + Math.sin(rot) * innerR);
-          rot += step;
-        }
-        ctx.closePath();
-        ctx.fillStyle = color;
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function spawnStarsBurst(originX, originY, count) {
-        var cx = typeof originX === 'number' ? originX : (canvas ? canvas.width / 2 : 180);
-        var cy = typeof originY === 'number' ? originY : (canvas ? canvas.height * 0.65 : 320);
-        var palette = ['#ffd66b', '#fff3b0', '#ff4d6d', '#ffffff'];
-        for (var i = 0; i < (count || 48); i++) {
-          var angle = Math.random() * Math.PI * 2;
-          var speed = 1.6 + Math.random() * 5.2;
-          stars.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 1.2,
-            size: 5 + Math.random() * 6,
-            rot: Math.random() * Math.PI,
-            vRot: (Math.random() - 0.5) * 0.16,
-            life: 1,
-            decay: 0.012 + Math.random() * 0.012,
-            color: palette[i % palette.length]
-          });
-        }
-      }
-
-      function spawnMagicSparkles(rect) {
-        if (!rect) return;
-        for (var i = 0; i < 24; i++) {
-          sparkles.push({
-            x: rect.left + Math.random() * rect.width,
-            y: rect.top + Math.random() * rect.height,
-            r: 1.8 + Math.random() * 3.2,
-            life: 1,
-            decay: 0.02 + Math.random() * 0.02
-          });
-        }
-      }
-
-      function loop() {
-        if (ctx && canvas) {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          var nextStars = [];
-          for (var i = 0; i < stars.length; i++) {
-            var s = stars[i];
-            s.x += s.vx; s.y += s.vy; s.vy += 0.05; s.rot += s.vRot; s.life -= s.decay;
-            if (s.life > 0) {
-              ctx.save();
-              ctx.translate(s.x, s.y);
-              ctx.rotate(s.rot);
-              drawStar(0, 0, 5, s.size, s.size * 0.45, s.color, s.life);
-              ctx.restore();
-              nextStars.push(s);
-            }
-          }
-          stars = nextStars;
-
-          var nextSparkles = [];
-          for (var j = 0; j < sparkles.length; j++) {
-            var sp = sparkles[j];
-            sp.life -= sp.decay;
-            if (sp.life > 0) {
-              drawStar(sp.x, sp.y, 4, sp.r * 2.2, sp.r * 0.55, '#fff3b0', sp.life);
-              nextSparkles.push(sp);
-            }
-          }
-          sparkles = nextSparkles;
-        }
-        requestAnimationFrame(loop);
-      }
+    (function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= 0.02;
+        ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+      });
+      petals = petals.filter(pt => pt.life > 0);
+      petals.forEach(pt => {
+        pt.x += pt.vx * 0.6; pt.y += pt.vy; pt.vy = Math.min(pt.vy + 0.08, 2.4); pt.rot += 0.08; pt.life -= 0.008;
+        ctx.save(); ctx.globalAlpha = Math.max(pt.life, 0); ctx.translate(pt.x, pt.y); ctx.rotate(pt.rot);
+        ctx.fillStyle = pt.c; ctx.beginPath(); ctx.ellipse(0, 0, 6, 3.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      });
       requestAnimationFrame(loop);
+    })();
 
-      function toggleEnvelope(ev) {
-        if (ev && ev.preventDefault) ev.preventDefault();
-        isOpen = !isOpen;
-        if (wrap) wrap.classList.toggle('open', isOpen);
-        if (letter) letter.style.display = isOpen ? 'block' : 'none';
-        if (hint) {
-          hint.textContent = isOpen
-            ? 'Toca la estrella para guardar la carta'
-            : 'Toca la estrella parpadeante para abrir la carta';
-        }
-        if (isOpen) {
-          playSparkleChime();
-          var r = sealBtn ? sealBtn.getBoundingClientRect() : null;
-          spawnStarsBurst(r ? r.left + r.width / 2 : 180, r ? r.top + r.height / 2 : 240, 56);
-        }
-      }
+    sealBtn.addEventListener('click', () => {
+      isOpen = !isOpen;
+      wrap.classList.toggle('open', isOpen);
+      sealStar.style.display = isOpen ? 'none' : 'block';
+      sealTree.style.display = isOpen ? 'block' : 'none';
+      hint.textContent = isOpen ? 'Toca el pino para guardar el sobre' : 'Toca la estrella para abrir el sobre';
+      if (isOpen) playStarChime();
+    });
 
-      if (sealBtn) {
-        sealBtn.addEventListener('click', toggleEnvelope, false);
-        sealBtn.addEventListener('touchend', function (e) {
-          e.preventDefault();
-          toggleEnvelope(e);
-        }, { passive: false });
-      }
+    openWishBtn.addEventListener('click', () => { wishModal.classList.add('active'); playStarChime(); wishInput.focus(); });
+    closeWishBtn.addEventListener('click', () => wishModal.classList.remove('active'));
 
-      if (lastWishBtn) {
-        lastWishBtn.addEventListener('click', function () {
-          clearInterval(typingTimer);
-          secretBox.classList.add('show');
-          dropStage.classList.remove('show');
-          magicText.textContent = '';
-          playSparkleChime();
+    function explodeBox() {
+      boomBoxBtn.classList.add('exploded');
+      bouquetWrap.classList.add('show');
+      playStarChime();
+      spawnBurst();
+    }
+    boomBoxBtn.addEventListener('click', explodeBox);
 
-          var idx = 0;
-          spawnMagicSparkles(secretBox.getBoundingClientRect());
-
-          typingTimer = setInterval(function () {
-            magicText.textContent += SERIOUS_MESSAGE.charAt(idx);
-            idx++;
-            if (idx % 14 === 0) spawnMagicSparkles(secretBox.getBoundingClientRect());
-            if (idx >= SERIOUS_MESSAGE.length) {
-              clearInterval(typingTimer);
-  
+    sendWishBtn.addEventListener('click', () => {
+      savedWish.textContent = `✦ Deseo: "${wishInput.value.trim() || 'Paz y alegría.'}"`;
+      savedNote.textContent = `🎄 Nota: "${noteInput.value.trim() || 'Feliz Navidad.'}"`;
+      replyBox.classList.add('show');
+      wishModal.classList.remove('active');
+      giftBox.classList.add('show');
+      boomBoxBtn.classList.remove('exploded');
+      bouquetWrap.classList.remove('show');
+      playStarChime();
+      spawnBurst();
+      setTimeout(explodeBox, 1400);
+    });
+  </script>
+</body>
+</html>
