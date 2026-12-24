@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -13,28 +13,22 @@
       --paper: #fbf5e6;
       --ink-red: #8e1418;
       --ink-dark: #2c1e1e;
-      --env-back: #dcd6ce;
-      --env-front: #ece8e2;
-      --env-flap: #e3ddd4;
+      --env-back: #cfc8be;
+      --env-front: #f2eee8;
+      --env-flap: #e4ddd3;
       --gold: #f5c85c;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100%;
-      background: var(--bg-red);
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      overflow-x: hidden;
+      min-height: 100vh;
+      background-color: #8e1418;
       font-family: 'Caveat', cursive;
+      overflow-x: hidden;
     }
 
     #fxCanvas {
@@ -43,114 +37,59 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 25;
+      z-index: 40;
     }
 
-    .scene {
-      position: relative;
-      width: min(100vw, 440px);
-      min-height: 100vh;
-      background: var(--bg-red);
-      overflow-x: hidden;
-      perspective: 1100px;
-      padding: 28px 0 155px;
-    }
-
-    /* Fondo del sobre */
-    .envelope-back {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%);
-      width: min(88vw, 388px);
-      height: 295px;
-      background: var(--env-back);
-      border-radius: 14px;
-      z-index: 1;
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
-      pointer-events: none;
-    }
-
-    /* Carta: oculta cuando está cerrado, visible y encima del bolsillo al abrir */
-    .letter-slot {
-      position: relative;
-      margin: 0 auto;
-      width: min(86vw, 378px);
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .scene.open .letter-slot {
-      z-index: 10;
-      pointer-events: auto;
-    }
-
-    .letter-wrapper {
+    .wrap {
       width: 100%;
-      transform: translateY(150px) scale(0.95);
-      opacity: 0;
-      visibility: hidden;
-      transition:
-        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.3s ease,
-        visibility 0s linear 0.75s;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
     }
 
-    .scene.open .letter-wrapper {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-      visibility: visible;
-      transition:
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.35s ease,
-        visibility 0s linear 0s;
+    /* Carta: oculta cuando el sobre está cerrado */
+    .letter-panel {
+      display: none;
+      width: 100%;
+      z-index: 5;
+    }
+
+    .wrap.open .letter-panel {
+      display: block;
+      animation: riseLetter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes riseLetter {
+      from { opacity: 0; transform: translateY(36px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .stamp-card {
-      position: relative;
       background: var(--paper);
-      padding: 20px 18px 26px;
+      padding: 20px 18px 24px;
       color: var(--ink-dark);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
-      --r: 8px;
-      -webkit-mask:
-        radial-gradient(var(--r) at var(--r) var(--r), transparent 98%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(2 * var(--r)) calc(2 * var(--r)) repeat,
-        linear-gradient(#000, #000) var(--r) var(--r) / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat;
-      mask:
-        radial-gradient(var(--r) at var(--r) var(--r), transparent 98%, #000) calc(-1 * var(--r)) calc(-1 * var(--r)) / calc(2 * var(--r)) calc(2 * var(--r)) repeat,
-        linear-gradient(#000, #000) var(--r) var(--r) / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat;
+      border-radius: 12px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
     }
 
     .title {
       margin: 0 0 8px;
       text-align: center;
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(25px, 7vw, 33px);
-      font-weight: 700;
-      letter-spacing: 1.2px;
+      font-size: 30px;
       color: var(--ink-red);
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .to-from {
-      flex: 1;
-      font-size: 22px;
-      line-height: 1.2;
     }
 
     .line {
       display: flex;
-      align-items: baseline;
       border-bottom: 1.5px solid var(--ink-red);
       padding-bottom: 2px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      font-size: 22px;
     }
 
     .line span.label {
@@ -159,735 +98,23 @@
       font-weight: 700;
       color: var(--ink-red);
       margin-right: 8px;
+      align-self: center;
     }
 
-    .badge-wrap {
-      text-align: center;
-      margin: 6px 0 8px;
-    }
+    .badge-wrap { text-align: center; margin: 10px 0; }
 
     .wish-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       background: var(--ink-red);
       color: #fff8e6;
       border: 1.5px solid var(--gold);
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
       font-weight: 700;
-      padding: 6px 15px;
+      padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(142, 20, 24, 0.25);
-      transition: transform 0.18s ease, background 0.2s ease;
-    }
-
-    .wish-btn:active {
-      transform: scale(0.95);
     }
 
     .greeting {
       text-align: center;
-      font-size: 31px;
-      font-weight: 700;
-      color: var(--ink-red);
-      margin: 0 0 6px;
-    }
-
-    .body-text {
-      font-size: 20px;
-      line-height: 1.24;
-      margin: 0 0 8px;
-    }
-
-    .sign {
-      text-align: right;
-      font-size: 22px;
-      color: var(--ink-red);
-      margin: 0;
-    }
-
-    .reply-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(142, 20, 24, 0.07);
-      border: 1px solid rgba(142, 20, 24, 0.25);
-      display: none;
-    }
-
-    .reply-box.show {
-      display: block;
-      animation: fadeUp 0.55s ease forwards;
-    }
-
-    .reply-tag {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-red);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-    }
-
-    .reply-line {
-      font-size: 19px;
-      line-height: 1.2;
-      margin: 2px 0;
-      color: var(--ink-dark);
-    }
-
-    /* Obsequio navideño extra de Chan para Hannie */
-    .gift-box {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1.5px dashed rgba(142, 20, 24, 0.35);
-      text-align: center;
-      display: none;
-    }
-
-    .gift-box.show {
-      display: block;
-      animation: fadeUp 0.6s ease forwards;
-    }
-
-    .gift-label {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-red);
-      margin-bottom: 8px;
-      letter-spacing: 0.6px;
-    }
-
-    .gift-stage {
-      position: relative;
-      background: #fffaf0;
-      border: 1.5px solid rgba(142, 20, 24, 0.22);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      min-height: 175px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .boom-box-btn {
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-      width: 122px;
-      height: 122px;
-      position: relative;
-      animation: preExplode 0.36s infinite ease-in-out;
-    }
-
-    .boom-box-btn.exploded {
-      display: none;
-    }
-
-    .boom-caption {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-red);
-      margin-top: 4px;
-    }
-
-    .bouquet-wrap {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-    }
-
-    .bouquet-wrap.show {
-      display: flex;
-      animation: bouquetPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .bouquet-wrap svg {
-      width: 175px;
-      height: auto;
-      filter: drop-shadow(0 8px 14px rgba(142, 20, 24, 0.16));
-    }
-
-    .bouquet-note {
-      font-size: 21px;
-      color: var(--ink-red);
-      margin-top: 4px;
-    }
-
-    .gift-box img {
-      width: 100%;
-      max-height: 270px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid var(--gold);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
-    }
-
-    @keyframes preExplode {
-      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-      20% { transform: translate(-3px, -2px) rotate(-4deg) scale(1.06); }
-      40% { transform: translate(3px, 1px) rotate(4deg) scale(1.1); }
-      60% { transform: translate(-2px, 2px) rotate(-3deg) scale(1.07); }
-      80% { transform: translate(2px, -2px) rotate(3deg) scale(1.12); }
-    }
-
-    @keyframes bouquetPop {
-      0% { opacity: 0; transform: scale(0.35) translateY(26px); }
-      70% { opacity: 1; transform: scale(1.08) translateY(-4px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    /* Frente del sobre */
-    .envelope-front {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%);
-      width: min(88vw, 388px);
-      height: 190px;
-      background: var(--env-front);
-      clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
-      border-bottom-left-radius: 14px;
-      border-bottom-right-radius: 14px;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    /* Solapa del sobre */
-    .envelope-flap {
-      position: fixed;
-      left: 50%;
-      bottom: 145px;
-      transform: translateX(-50%) rotateX(0deg);
-      transform-origin: top center;
-      width: min(88vw, 388px);
-      height: 155px;
-      background: var(--env-flap);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.3s;
-      z-index: 7;
-      pointer-events: none;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
-    }
-
-    .scene.open .envelope-flap {
-      transform: translateX(-50%) rotateX(175deg);
-      z-index: 1;
-    }
-
-    /* Sello interactivo: estrella -> pino */
-    .seal-btn {
-      position: fixed;
-      left: 50%;
-      bottom: 42px;
-      transform: translateX(-50%);
-      width: 88px;
-      height: 88px;
-      border: none;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      z-index: 15;
-      transition: transform 0.22s ease;
-    }
-
-    .seal-btn:active {
-      transform: translateX(-50%) scale(0.92);
-    }
-
-    .seal-btn svg {
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
-    }
-
-    .hint {
-      position: fixed;
-      bottom: 10px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      color: rgba(255, 255, 255, 0.92);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      z-index: 15;
-      pointer-events: none;
-    }
-
-    .wish-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(22, 4, 6, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 30;
-    }
-
-    .wish-modal.active {
-      display: flex;
-    }
-
-    .wish-card {
-      position: relative;
-      width: min(100%, 365px);
-      background: #220b0e;
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 22px 18px;
-      color: #fff8e6;
-      text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
-      overflow: hidden;
-    }
-
-    .wish-card h2 {
-      margin: 0 0 6px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 27px;
-      color: var(--gold);
-    }
-
-    .wish-card p {
-      margin: 0 0 10px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      color: #f4e6d2;
-    }
-
-    .field-label {
-      display: block;
-      text-align: left;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--gold);
-      margin: 8px 0 4px;
-    }
-
-    .wish-card textarea {
-      width: 100%;
-      min-height: 70px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(245, 200, 92, 0.6);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      padding: 8px 11px;
-      font-family: 'Caveat', cursive;
-      font-size: 21px;
-      resize: none;
-      outline: none;
-    }
-
-    .wish-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .wish-actions button {
-      flex: 1;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .send-wish-btn {
-      background: var(--gold);
-      color: #2c1e1e;
-    }
-
-    .close-wish-btn {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
-</head>
-<body>
-  <canvas id="fxCanvas"></canvas>
-
-  <main class="scene" id="scene">
-    <div class="envelope-back"></div>
-
-    <div class="letter-slot">
-      <div class="letter-wrapper" id="letter">
-        <article class="stamp-card">
-          <h1 class="title">FELIZ NAVIDAD</h1>
-
-          <div class="meta-row">
-            <div class="to-from">
-              <div class="line"><span class="label">PARA:</span><span>Hannie</span></div>
-              <div class="line"><span class="label">DE:</span><span>Chan</span></div>
-            </div>
-          </div>
-
-          <div class="badge-wrap">
-            <button class="wish-btn" id="openWishBtn" type="button">✦ pide un deseo, Hannie</button>
-          </div>
-
-          <div class="greeting">Feliz Navidad, Hannie</div>
-
-          <p class="body-text">
-            Feliz Navidad, Hannie. No he tenido oportunidad de convivir mucho contigo, pero lo
-            poco que hemos interactuado me has agradado muchísimo. Ojalá estas fiestas te traigan
-            calma, risas sinceras y días ligeros; aquí siempre encontrarás una amistad tranquila,
-            respetuosa y dispuesta a escucharte.
-          </p>
-
-          <p class="sign">—Chan</p>
-
-          <div class="reply-box" id="replyBox">
-            <div class="reply-tag">Deseo y nota navideña de Hannie</div>
-            <p class="reply-line" id="savedWish"></p>
-            <p class="reply-line" id="savedNote"></p>
-          </div>
-
-          <div class="gift-box" id="giftBox">
-            <div class="gift-label">OBSEQUIO NAVIDEÑO EXTRA DE CHAN PARA HANNIE</div>
-
-            <div class="gift-stage" id="giftStage">
-              <button class="boom-box-btn" id="boomBoxBtn" type="button" aria-label="Explotar cajita de regalo">
-                <svg viewBox="0 0 120 120">
-                  <path d="M18 28 L24 22 M96 24 L104 30 M12 66 L20 66 M102 64 L110 64" stroke="#f5c85c" stroke-width="3" stroke-linecap="round" />
-                  <path d="M60 32 C48 16 32 22 44 35 C50 38 56 36 60 32 Z" fill="#ffd66b" stroke="#8e1418" stroke-width="2" />
-                  <path d="M60 32 C72 16 88 22 76 35 C70 38 64 36 60 32 Z" fill="#ffd66b" stroke="#8e1418" stroke-width="2" />
-                  <rect x="20" y="34" width="80" height="20" rx="6" fill="#c92a30" stroke="#64090d" stroke-width="2.5" />
-                  <rect x="54" y="34" width="12" height="20" fill="#ffd66b" />
-                  <rect x="26" y="54" width="68" height="50" rx="6" fill="#a6191f" stroke="#64090d" stroke-width="2.5" />
-                  <rect x="54" y="54" width="12" height="50" fill="#ffd66b" />
-                  <circle cx="43" cy="80" r="3" fill="#fff8e6" />
-                  <circle cx="77" cy="80" r="3" fill="#fff8e6" />
-                  <circle cx="60" cy="88" r="4.5" fill="#2c1e1e" />
-                </svg>
-                <div class="boom-caption">¡A punto de explotar! Toca</div>
-              </button>
-
-              <div class="bouquet-wrap" id="bouquetWrap">
-                <svg viewBox="0 0 200 190">
-                  <path d="M100 175 L82 95 M100 175 L100 84 M100 175 L118 95" stroke="#2f7d4a" stroke-width="5" stroke-linecap="round" />
-                  <ellipse cx="72" cy="118" rx="18" ry="8" transform="rotate(-28 72 118)" fill="#3b945a" />
-                  <ellipse cx="128" cy="118" rx="18" ry="8" transform="rotate(28 128 118)" fill="#3b945a" />
-                  <g fill="#e64857" stroke="#8e1418" stroke-width="2">
-                    <circle cx="76" cy="72" r="14" />
-                    <circle cx="92" cy="60" r="14" />
-                    <circle cx="108" cy="60" r="14" />
-                    <circle cx="124" cy="72" r="14" />
-                    <circle cx="100" cy="78" r="16" fill="#ff7582" />
-                  </g>
-                  <circle cx="100" cy="78" r="6" fill="#ffd66b" />
-                  <polygon points="58,108 142,108 118,176 82,176" fill="#f7e3c4" stroke="#b87b14" stroke-width="2.5" />
-                  <path d="M84 134 Q100 144 116 134" fill="none" stroke="#c92a30" stroke-width="6" stroke-linecap="round" />
-                </svg>
-                <div class="bouquet-note">✦ Un ramo de flores para ti, Hannie ✦</div>
-              </div>
-            </div>
-
-            <img src="1000015466.png" alt="Obsequio navideño para Hannie" />
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <div class="envelope-front"></div>
-    <div class="envelope-flap"></div>
-
-    <button class="seal-btn" id="sealBtn" type="button" aria-label="Abrir sobre con estrella o pino navideño">
-      <svg id="sealStar" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="44" fill="#9c1419" stroke="#f5c85c" stroke-width="3.5" />
-        <polygon
-          points="50,18 59,38 81,40 64,55 69,77 50,65 31,77 36,55 19,40 41,38"
-          fill="#ffd66b"
-          stroke="#b87b14"
-          stroke-width="2"
-        />
-      </svg>
-
-      <svg id="sealTree" viewBox="0 0 100 100" style="display:none;">
-        <circle cx="50" cy="50" r="44" fill="#9c1419" stroke="#f5c85c" stroke-width="3.5" />
-        <polygon points="50,16 54,25 63,25 56,31 59,40 50,34 41,40 44,31 37,25 46,25" fill="#ffd66b" />
-        <polygon points="50,30 28,56 72,56" fill="#2f7d4a" stroke="#1b4d2c" stroke-width="2" />
-        <polygon points="50,45 22,72 78,72" fill="#25693c" stroke="#1b4d2c" stroke-width="2" />
-        <rect x="44" y="72" width="12" height="10" rx="2" fill="#6d3b24" />
-      </svg>
-    </button>
-
-    <div class="hint" id="hint">Toca la estrella para abrir el sobre</div>
-  </main>
-
-  <div class="wish-modal" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
-    <div class="wish-card">
-      <h2 id="wishTitle">✦ Pide un deseo, Hannie</h2>
-      <p>Deja tu deseo y un mensaje bonito de Navidad para este detalle.</p>
-
-      <label class="field-label" for="wishInput">Tu deseo</label>
-      <textarea id="wishInput" placeholder="Escribe tu deseo aquí..."></textarea>
-
-      <label class="field-label" for="noteInput">Mensaje navideño</label>
-      <textarea id="noteInput">Feliz Navidad. Eres un chico increíble, gracias por este detalle y por tanta buena vibra.</textarea>
-
-      <div class="wish-actions">
-        <button class="close-wish-btn" id="closeWishBtn" type="button">Cerrar</button>
-        <button class="send-wish-btn" id="sendWishBtn" type="button">Mandar deseo</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const scene = document.getElementById('scene');
-    const sealBtn = document.getElementById('sealBtn');
-    const sealStar = document.getElementById('sealStar');
-    const sealTree = document.getElementById('sealTree');
-    const hint = document.getElementById('hint');
-    const openWishBtn = document.getElementById('openWishBtn');
-    const wishModal = document.getElementById('wishModal');
-    const closeWishBtn = document.getElementById('closeWishBtn');
-    const sendWishBtn = document.getElementById('sendWishBtn');
-    const wishInput = document.getElementById('wishInput');
-    const noteInput = document.getElementById('noteInput');
-    const replyBox = document.getElementById('replyBox');
-    const savedWish = document.getElementById('savedWish');
-    const savedNote = document.getElementById('savedNote');
-    const giftBox = document.getElementById('giftBox');
-    const giftStage = document.getElementById('giftStage');
-    const boomBoxBtn = document.getElementById('boomBoxBtn');
-    const bouquetWrap = document.getElementById('bouquetWrap');
-
-    const canvas = document.getElementById('fxCanvas');
-    const ctx = canvas.getContext('2d');
-
-    let isOpen = false;
-    let audioCtx = null;
-    let particles = [];
-    let shootingStars = [];
-    let petals = [];
-    let boomTimer = null;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    function playStarChime() {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) return;
-      if (!audioCtx) audioCtx = new AudioContext();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-
-      const now = audioCtx.currentTime;
-      const notes = [1046.5, 1318.5, 1567.98, 2093.0];
-      notes.forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        const start = now + i * 0.065;
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.09, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(start);
-        osc.stop(start + 0.58);
-      });
-    }
-
-    function spawnFireworks() {
-      const colors = ['#ffd66b', '#ff6b6b', '#7be3b5', '#8ec5ff', '#ffffff'];
-      for (let b = 0; b < 4; b++) {
-        const cx = canvas.width * (0.2 + Math.random() * 0.6);
-        const cy = canvas.height * (0.2 + Math.random() * 0.35);
-        for (let i = 0; i < 28; i++) {
-          const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
-          const speed = 1.8 + Math.random() * 4.5;
-          particles.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            life: 1,
-            decay: 0.015 + Math.random() * 0.015,
-            color: colors[(b + i) % colors.length],
-            size: 2 + Math.random() * 2.5
-          });
-        }
-      }
-
-      for (let s = 0; s < 3; s++) {
-        shootingStars.push({
-          x: Math.random() * canvas.width * 0.8,
-          y: 30 + Math.random() * 140,
-          vx: 7 + Math.random() * 4,
-          vy: 3.5 + Math.random() * 2,
-          life: 1
-        });
-      }
-    }
-
-    function spawnPetals() {
-      const rect = giftStage.getBoundingClientRect();
-      const originX = rect.left + rect.width / 2;
-      const originY = rect.top + rect.height / 2;
-      const petalColors = ['#ff758f', '#ff4d6d', '#ffb3c1', '#ffd6e0', '#e63946'];
-
-      for (let i = 0; i < 42; i++) {
-        const angle = -Math.PI * Math.random();
-        const speed = 2.2 + Math.random() * 5.2;
-        petals.push({
-          x: originX + (Math.random() - 0.5) * 40,
-          y: originY,
-          vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 2.5,
-          vy: Math.sin(angle) * speed - 1.5,
-          sway: Math.random() * Math.PI * 2,
-          swaySpeed: 0.06 + Math.random() * 0.06,
-          rot: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.14,
-          rx: 5 + Math.random() * 4,
-          ry: 3 + Math.random() * 2.5,
-          color: petalColors[i % petalColors.length],
-          life: 1,
-          decay: 0.0055 + Math.random() * 0.0045
-        });
-      }
-    }
-
-    function explodeGiftBox() {
-      if (boomBoxBtn.classList.contains('exploded')) return;
-      clearTimeout(boomTimer);
-      boomBoxBtn.classList.add('exploded');
-      bouquetWrap.classList.add('show');
-      playStarChime();
-      spawnFireworks();
-      spawnPetals();
-    }
-
-    function animateFx() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles = particles.filter(p => p.life > 0);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.05;
-        p.life -= p.decay;
-        ctx.save();
-        ctx.globalAlpha = Math.max(p.life, 0);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      shootingStars = shootingStars.filter(s => s.life > 0);
-      for (const s of shootingStars) {
-        s.x += s.vx;
-        s.y += s.vy;
-        s.life -= 0.022;
-        ctx.save();
-        ctx.globalAlpha = Math.max(s.life, 0);
-        ctx.strokeStyle = '#fff3b0';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(s.x, s.y);
-        ctx.lineTo(s.x - s.vx * 6, s.y - s.vy * 6);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      petals = petals.filter(pt => pt.life > 0);
-      for (const pt of petals) {
-        pt.sway += pt.swaySpeed;
-        pt.x += pt.vx + Math.sin(pt.sway) * 1.1;
-        pt.vy = Math.min(pt.vy + 0.08, 2.6);
-        pt.y += pt.vy;
-        pt.rot += pt.rotSpeed;
-        pt.life -= pt.decay;
-
-        ctx.save();
-        ctx.globalAlpha = Math.max(pt.life, 0);
-        ctx.translate(pt.x, pt.y);
-        ctx.rotate(pt.rot);
-        ctx.fillStyle = pt.color;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, pt.rx, pt.ry, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      requestAnimationFrame(animateFx);
-    }
-    animateFx();
-
-    sealBtn.addEventListener('click', () => {
-      isOpen = !isOpen;
-      scene.classList.toggle('open', isOpen);
-      sealStar.style.display = isOpen ? 'none' : 'block';
-      sealTree.style.display = isOpen ? 'block' : 'none';
-      hint.textContent = isOpen ? 'Toca el pino para guardar el sobre' : 'Toca la estrella para abrir el sobre';
-      if (isOpen) {
-        playStarChime();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
-
-    openWishBtn.addEventListener('click', () => {
-      wishModal.classList.add('active');
-      playStarChime();
-      spawnFireworks();
-      wishInput.focus();
-    });
-
-    closeWishBtn.addEventListener('click', () => {
-      wishModal.classList.remove('active');
-    });
-
-    boomBoxBtn.addEventListener('click', explodeGiftBox);
-
-    sendWishBtn.addEventListener('click', () => {
-      const wishText = wishInput.value.trim() || 'Mucha paz, salud y alegría este año.';
-      const noteText = noteInput.value.trim() || 'Feliz Navidad. Eres un chico increíble.';
-
-      savedWish.textContent = `✦ Deseo de Hannie: "${wishText}"`;
-      savedNote.textContent = `🎄 Nota navideña: "${noteText}"`;
-      replyBox.classList.add('show');
-
-      boomBoxBtn.classList.remove('exploded');
-      bouquetWrap.classList.remove('show');
-
-      wishModal.classList.remove('active');
-      playStarChime();
-      spawnFireworks();
-
-      setTimeout(() => {
-        giftBox.classList.add('show');
-        giftBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        boomTimer = setTimeout(explodeGiftBox, 1600);
-      }, 450);
-    });
-  </script>
-</body>
-</html>
-
-Si lo pruebas en GitHub Pages y aún no ves el cambio, haz una recarga forzada o limpia caché en el navegador (Ctrl+F5 / cerrar pestaña en móvil).
+      font-size: 
