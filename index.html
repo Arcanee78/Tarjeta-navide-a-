@@ -43,7 +43,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 20;
+      z-index: 25;
     }
 
     .scene {
@@ -51,18 +51,19 @@
       width: min(100vw, 440px);
       min-height: 100vh;
       background: var(--bg-red);
-      overflow: hidden;
+      overflow-x: hidden;
       perspective: 1100px;
-      padding-bottom: 128px;
+      padding-bottom: 145px;
     }
 
+    /* Fondo del sobre */
     .envelope-back {
       position: fixed;
       left: 50%;
       bottom: 24px;
       transform: translateX(-50%);
       width: min(88vw, 388px);
-      height: 300px;
+      height: 295px;
       background: var(--env-back);
       border-radius: 14px;
       z-index: 1;
@@ -70,31 +71,37 @@
       pointer-events: none;
     }
 
+    /* Contenedor de la carta: totalmente cerrado y oculto antes de abrir */
     .letter-slot {
       position: relative;
       margin: 26px auto 0;
       width: min(86vw, 378px);
+      max-height: 0;
+      opacity: 0;
       overflow: hidden;
-      border-radius: 10px 10px 0 0;
       z-index: 2;
       pointer-events: none;
+      transition: max-height 0.1s ease, opacity 0.25s ease;
     }
 
     .scene.open .letter-slot {
+      max-height: 2400px;
+      opacity: 1;
       overflow: visible;
       z-index: 6;
       pointer-events: auto;
+      transition: max-height 0.2s ease, opacity 0.35s ease 0.15s;
     }
 
     .letter-wrapper {
       width: 100%;
-      transform: translateY(105%) scale(0.96);
+      transform: translateY(140px) scale(0.95);
       opacity: 0;
       visibility: hidden;
       transition:
-        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.35s ease,
-        visibility 0s linear 0.8s;
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease,
+        visibility 0s linear 0.75s;
     }
 
     .scene.open .letter-wrapper {
@@ -240,7 +247,7 @@
       color: var(--ink-dark);
     }
 
-    /* Obsequio extra: cajita a punto de explotar + ramo dibujado */
+    /* Obsequio navideño extra de Chan para Hannie */
     .gift-box {
       margin-top: 12px;
       padding-top: 12px;
@@ -270,7 +277,7 @@
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 10px;
-      min-height: 165px;
+      min-height: 175px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -283,10 +290,10 @@
       background: transparent;
       cursor: pointer;
       padding: 0;
-      width: 118px;
-      height: 118px;
+      width: 122px;
+      height: 122px;
       position: relative;
-      animation: preExplode 0.38s infinite ease-in-out;
+      animation: preExplode 0.36s infinite ease-in-out;
     }
 
     .boom-box-btn.exploded {
@@ -348,6 +355,7 @@
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
+    /* Frente del sobre */
     .envelope-front {
       position: fixed;
       left: 50%;
@@ -363,6 +371,7 @@
       pointer-events: none;
     }
 
+    /* Solapa del sobre */
     .envelope-flap {
       position: fixed;
       left: 50%;
@@ -384,6 +393,7 @@
       z-index: 1;
     }
 
+    /* Sello interactivo: estrella -> pino */
     .seal-btn {
       position: fixed;
       left: 50%;
@@ -481,365 +491,4 @@
       border: 1.5px solid rgba(245, 200, 92, 0.6);
       background: rgba(255, 255, 255, 0.08);
       color: #fff;
-      padding: 8px 11px;
-      font-family: 'Caveat', cursive;
-      font-size: 21px;
-      resize: none;
-      outline: none;
-    }
-
-    .wish-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .wish-actions button {
-      flex: 1;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .send-wish-btn {
-      background: var(--gold);
-      color: #2c1e1e;
-    }
-
-    .close-wish-btn {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
-</head>
-<body>
-  <canvas id="fxCanvas"></canvas>
-
-  <main class="scene" id="scene">
-    <div class="envelope-back"></div>
-
-    <div class="letter-slot">
-      <div class="letter-wrapper" id="letter">
-        <article class="stamp-card">
-          <h1 class="title">FELIZ NAVIDAD</h1>
-
-          <div class="meta-row">
-            <div class="to-from">
-              <div class="line"><span class="label">PARA:</span><span>Hannie</span></div>
-              <div class="line"><span class="label">DE:</span><span>Chan</span></div>
-            </div>
-          </div>
-
-          <div class="badge-wrap">
-            <button class="wish-btn" id="openWishBtn" type="button">✦ pide un deseo, Hannie</button>
-          </div>
-
-          <div class="greeting">Feliz Navidad, Hannie</div>
-
-          <p class="body-text">
-            Feliz Navidad, Hannie. No he tenido oportunidad de convivir mucho contigo, pero lo
-            poco que hemos interactuado me has agradado muchísimo. Ojalá estas fiestas te traigan
-            calma, risas sinceras y días ligeros; aquí siempre encontrarás una amistad tranquila,
-            respetuosa y dispuesta a escucharte.
-          </p>
-
-          <p class="sign">—Chan</p>
-
-          <div class="reply-box" id="replyBox">
-            <div class="reply-tag">Deseo y nota navideña de Hannie</div>
-            <p class="reply-line" id="savedWish"></p>
-            <p class="reply-line" id="savedNote"></p>
-          </div>
-
-          <div class="gift-box" id="giftBox">
-            <div class="gift-label">OBSEQUIO EXTRA PARA HANNIE</div>
-
-            <div class="gift-stage">
-              <button class="boom-box-btn" id="boomBoxBtn" type="button" aria-label="Explotar cajita de regalo">
-                <svg viewBox="0 0 120 120">
-                  <!-- Chispas alrededor de la caja a punto de explotar -->
-                  <path d="M18 28 L24 22 M96 24 L104 30 M12 66 L20 66 M102 64 L110 64" stroke="#f5c85c" stroke-width="3" stroke-linecap="round" />
-                  <!-- Moño -->
-                  <path d="M60 32 C48 16 32 22 44 35 C50 38 56 36 60 32 Z" fill="#ffd66b" stroke="#8e1418" stroke-width="2" />
-                  <path d="M60 32 C72 16 88 22 76 35 C70 38 64 36 60 32 Z" fill="#ffd66b" stroke="#8e1418" stroke-width="2" />
-                  <!-- Tapa inflada -->
-                  <rect x="20" y="34" width="80" height="20" rx="6" fill="#c92a30" stroke="#64090d" stroke-width="2.5" />
-                  <rect x="54" y="34" width="12" height="20" fill="#ffd66b" />
-                  <!-- Cuerpo de la caja -->
-                  <rect x="26" y="54" width="68" height="50" rx="6" fill="#a6191f" stroke="#64090d" stroke-width="2.5" />
-                  <rect x="54" y="54" width="12" height="50" fill="#ffd66b" />
-                  <!-- Carita de tensión -->
-                  <circle cx="43" cy="80" r="3" fill="#fff8e6" />
-                  <circle cx="77" cy="80" r="3" fill="#fff8e6" />
-                  <circle cx="60" cy="88" r="4.5" fill="#2c1e1e" />
-                </svg>
-                <div class="boom-caption">¡A punto de explotar! Toca</div>
-              </button>
-
-              <div class="bouquet-wrap" id="bouquetWrap">
-                <svg viewBox="0 0 200 190">
-                  <!-- Tallos y hojas -->
-                  <path d="M100 175 L82 95 M100 175 L100 84 M100 175 L118 95" stroke="#2f7d4a" stroke-width="5" stroke-linecap="round" />
-                  <ellipse cx="72" cy="118" rx="18" ry="8" transform="rotate(-28 72 118)" fill="#3b945a" />
-                  <ellipse cx="128" cy="118" rx="18" ry="8" transform="rotate(28 128 118)" fill="#3b945a" />
-                  <!-- Flores dibujadas -->
-                  <g fill="#e64857" stroke="#8e1418" stroke-width="2">
-                    <circle cx="76" cy="72" r="14" />
-                    <circle cx="92" cy="60" r="14" />
-                    <circle cx="108" cy="60" r="14" />
-                    <circle cx="124" cy="72" r="14" />
-                    <circle cx="100" cy="78" r="16" fill="#ff7582" />
-                  </g>
-                  <circle cx="100" cy="78" r="6" fill="#ffd66b" />
-                  <!-- Envoltura del ramo -->
-                  <polygon points="58,108 142,108 118,176 82,176" fill="#f7e3c4" stroke="#b87b14" stroke-width="2.5" />
-                  <!-- Listón -->
-                  <path d="M84 134 Q100 144 116 134" fill="none" stroke="#c92a30" stroke-width="6" stroke-linecap="round" />
-                </svg>
-                <div class="bouquet-note">✦ Un ramo de flores para ti, Hannie ✦</div>
-              </div>
-            </div>
-
-            <img src="1000015466.png" alt="Obsequio navideño para Hannie" />
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <div class="envelope-front"></div>
-    <div class="envelope-flap"></div>
-
-    <button class="seal-btn" id="sealBtn" type="button" aria-label="Abrir sobre con estrella o pino navideño">
-      <svg id="sealStar" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="44" fill="#9c1419" stroke="#f5c85c" stroke-width="3.5" />
-        <polygon
-          points="50,18 59,38 81,40 64,55 69,77 50,65 31,77 36,55 19,40 41,38"
-          fill="#ffd66b"
-          stroke="#b87b14"
-          stroke-width="2"
-        />
-      </svg>
-
-      <svg id="sealTree" viewBox="0 0 100 100" style="display:none;">
-        <circle cx="50" cy="50" r="44" fill="#9c1419" stroke="#f5c85c" stroke-width="3.5" />
-        <polygon points="50,16 54,25 63,25 56,31 59,40 50,34 41,40 44,31 37,25 46,25" fill="#ffd66b" />
-        <polygon points="50,30 28,56 72,56" fill="#2f7d4a" stroke="#1b4d2c" stroke-width="2" />
-        <polygon points="50,45 22,72 78,72" fill="#25693c" stroke="#1b4d2c" stroke-width="2" />
-        <rect x="44" y="72" width="12" height="10" rx="2" fill="#6d3b24" />
-      </svg>
-    </button>
-
-    <div class="hint" id="hint">Toca la estrella para abrir el sobre</div>
-  </main>
-
-  <div class="wish-modal" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
-    <div class="wish-card">
-      <h2 id="wishTitle">✦ Pide un deseo, Hannie</h2>
-      <p>Deja tu deseo y un mensaje bonito de Navidad para este detalle.</p>
-
-      <label class="field-label" for="wishInput">Tu deseo</label>
-      <textarea id="wishInput" placeholder="Escribe tu deseo aquí..."></textarea>
-
-      <label class="field-label" for="noteInput">Mensaje navideño</label>
-      <textarea id="noteInput">Feliz Navidad. Eres un chico increíble, gracias por este detalle y por tanta buena vibra.</textarea>
-
-      <div class="wish-actions">
-        <button class="close-wish-btn" id="closeWishBtn" type="button">Cerrar</button>
-        <button class="send-wish-btn" id="sendWishBtn" type="button">Mandar deseo</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const scene = document.getElementById('scene');
-    const sealBtn = document.getElementById('sealBtn');
-    const sealStar = document.getElementById('sealStar');
-    const sealTree = document.getElementById('sealTree');
-    const hint = document.getElementById('hint');
-    const openWishBtn = document.getElementById('openWishBtn');
-    const wishModal = document.getElementById('wishModal');
-    const closeWishBtn = document.getElementById('closeWishBtn');
-    const sendWishBtn = document.getElementById('sendWishBtn');
-    const wishInput = document.getElementById('wishInput');
-    const noteInput = document.getElementById('noteInput');
-    const replyBox = document.getElementById('replyBox');
-    const savedWish = document.getElementById('savedWish');
-    const savedNote = document.getElementById('savedNote');
-    const giftBox = document.getElementById('giftBox');
-    const boomBoxBtn = document.getElementById('boomBoxBtn');
-    const bouquetWrap = document.getElementById('bouquetWrap');
-
-    const canvas = document.getElementById('fxCanvas');
-    const ctx = canvas.getContext('2d');
-
-    let isOpen = false;
-    let audioCtx = null;
-    let particles = [];
-    let shootingStars = [];
-    let boomTimer = null;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    function playStarChime() {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) return;
-      if (!audioCtx) audioCtx = new AudioContext();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-
-      const now = audioCtx.currentTime;
-      const notes = [1046.5, 1318.5, 1567.98, 2093.0];
-      notes.forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        const start = now + i * 0.065;
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.09, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(start);
-        osc.stop(start + 0.58);
-      });
-    }
-
-    function spawnFireworks() {
-      const colors = ['#ffd66b', '#ff6b6b', '#7be3b5', '#8ec5ff', '#ffffff'];
-      for (let b = 0; b < 4; b++) {
-        const cx = canvas.width * (0.2 + Math.random() * 0.6);
-        const cy = canvas.height * (0.2 + Math.random() * 0.35);
-        for (let i = 0; i < 28; i++) {
-          const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
-          const speed = 1.8 + Math.random() * 4.5;
-          particles.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            life: 1,
-            decay: 0.015 + Math.random() * 0.015,
-            color: colors[(b + i) % colors.length],
-            size: 2 + Math.random() * 2.5
-          });
-        }
-      }
-
-      for (let s = 0; s < 3; s++) {
-        shootingStars.push({
-          x: Math.random() * canvas.width * 0.8,
-          y: 30 + Math.random() * 140,
-          vx: 7 + Math.random() * 4,
-          vy: 3.5 + Math.random() * 2,
-          life: 1
-        });
-      }
-    }
-
-    function explodeGiftBox() {
-      if (boomBoxBtn.classList.contains('exploded')) return;
-      clearTimeout(boomTimer);
-      boomBoxBtn.classList.add('exploded');
-      bouquetWrap.classList.add('show');
-      playStarChime();
-      spawnFireworks();
-    }
-
-    function animateFx() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles = particles.filter(p => p.life > 0);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.05;
-        p.life -= p.decay;
-        ctx.save();
-        ctx.globalAlpha = Math.max(p.life, 0);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      shootingStars = shootingStars.filter(s => s.life > 0);
-      for (const s of shootingStars) {
-        s.x += s.vx;
-        s.y += s.vy;
-        s.life -= 0.022;
-        ctx.save();
-        ctx.globalAlpha = Math.max(s.life, 0);
-        ctx.strokeStyle = '#fff3b0';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(s.x, s.y);
-        ctx.lineTo(s.x - s.vx * 6, s.y - s.vy * 6);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      requestAnimationFrame(animateFx);
-    }
-    animateFx();
-
-    sealBtn.addEventListener('click', () => {
-      isOpen = !isOpen;
-      scene.classList.toggle('open', isOpen);
-      sealStar.style.display = isOpen ? 'none' : 'block';
-      sealTree.style.display = isOpen ? 'block' : 'none';
-      hint.textContent = isOpen ? 'Toca el pino para guardar el sobre' : 'Toca la estrella para abrir el sobre';
-      if (isOpen) playStarChime();
-    });
-
-    openWishBtn.addEventListener('click', () => {
-      wishModal.classList.add('active');
-      playStarChime();
-      spawnFireworks();
-      wishInput.focus();
-    });
-
-    closeWishBtn.addEventListener('click', () => {
-      wishModal.classList.remove('active');
-    });
-
-    boomBoxBtn.addEventListener('click', explodeGiftBox);
-
-    sendWishBtn.addEventListener('click', () => {
-      const wishText = wishInput.value.trim() || 'Mucha paz, salud y alegría este año.';
-      const noteText = noteInput.value.trim() || 'Feliz Navidad. Eres un chico increíble.';
-
-      savedWish.textContent = `✦ Deseo de Hannie: "${wishText}"`;
-      savedNote.textContent = `🎄 Nota navideña: "${noteText}"`;
-      replyBox.classList.add('show');
-
-      boomBoxBtn.classList.remove('exploded');
-      bouquetWrap.classList.remove('show');
-
-      wishModal.classList.remove('active');
-      playStarChime();
-      spawnFireworks();
-
-      setTimeout(() => {
-        giftBox.classList.add('show');
-        giftBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        boomTimer = setTimeout(explodeGiftBox, 1600);
-      }, 450);
-    });
-  </script>
-</body>
-</html>
+      padding: 8px
