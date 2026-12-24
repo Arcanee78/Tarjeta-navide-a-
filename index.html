@@ -3,16 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz Navidad, Zev — Remy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
+  <title>Carta de Navidad — Zev</title>
   <style>
     :root {
       --vamp-bg: #2b0408;
       --vamp-deep: #140103;
-      --vamp-crimson: #6d0b14;
-      --vamp-glow: #ff2e4c;
       --paper: #f6efe2;
       --ink-red: #6d0b14;
       --ink-dark: #251618;
@@ -33,7 +28,7 @@
       background-image:
         radial-gradient(circle at 50% 18%, rgba(168, 16, 34, 0.38), transparent 58%),
         linear-gradient(180deg, var(--vamp-bg) 0%, var(--vamp-deep) 100%);
-      font-family: 'Caveat', cursive;
+      font-family: "Bradley Hand", "Comic Sans MS", "Segoe Print", cursive, sans-serif;
       overflow-x: hidden;
       color: var(--paper);
     }
@@ -88,8 +83,8 @@
     .title {
       margin: 0 0 10px;
       text-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
       letter-spacing: 1px;
       color: var(--ink-red);
     }
@@ -99,11 +94,11 @@
       border-bottom: 1.5px solid var(--ink-red);
       padding-bottom: 2px;
       margin-bottom: 6px;
-      font-size: 23px;
+      font-size: 20px;
     }
 
     .line span.label {
-      font-family: 'Montserrat', sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 10px;
       font-weight: 700;
       color: var(--ink-red);
@@ -113,21 +108,21 @@
 
     .greeting {
       text-align: center;
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 700;
       color: var(--ink-red);
       margin: 10px 0 8px;
     }
 
     .body-text {
-      font-size: 21px;
-      line-height: 1.28;
-      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.38;
+      margin: 0 0 11px;
     }
 
     .sign {
       text-align: right;
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--ink-red);
       margin: 8px 0 10px;
@@ -139,8 +134,8 @@
       border-radius: 10px;
       background: rgba(109, 11, 20, 0.08);
       border-left: 3px solid var(--ink-red);
-      font-size: 19.5px;
-      line-height: 1.24;
+      font-size: 17px;
+      line-height: 1.35;
     }
 
     .actions-row {
@@ -155,7 +150,7 @@
       background: linear-gradient(135deg, #4b050d, #8d0d1c);
       color: #fff3d1;
       border: 1.5px solid var(--gold);
-      font-family: 'Montserrat', sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.6px;
@@ -163,10 +158,7 @@
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
     }
-
-    .last-wish-btn:active { transform: scale(0.95); }
 
     .secret-box {
       display: none;
@@ -190,8 +182,8 @@
     }
 
     .magic-text {
-      font-size: 22px;
-      line-height: 1.32;
+      font-size: 19px;
+      line-height: 1.42;
       margin: 0 0 12px;
       text-shadow: 0 0 10px rgba(245, 200, 92, 0.35);
       white-space: pre-wrap;
@@ -208,7 +200,7 @@
       border-radius: 12px;
       padding: 10px 12px;
       color: #ffe8a3;
-      font-family: 'Montserrat', sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -251,7 +243,7 @@
       margin-top: 4px;
       background: linear-gradient(135deg, #ffd66b, #c98d1a);
       color: #240508;
-      font-family: 'Montserrat', sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
@@ -349,7 +341,7 @@
     .hint {
       text-align: center;
       color: #f6d5d9;
-      font-family: 'Montserrat', sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 12px;
       letter-spacing: 0.3px;
     }
@@ -609,4 +601,17 @@
           wrap.classList.toggle('open', isOpen);
           hint.textContent = isOpen
             ? 'Toca la estrella para guardar la carta'
-            : 'Toca la estrella 
+            : 'Toca la estrella parpadeante para abrir la carta';
+          if (isOpen) {
+            playSparkleChime();
+            const r = sealBtn.getBoundingClientRect();
+            spawnStarsBurst(r.left + r.width / 2, r.top + r.height / 2, 56);
+          }
+        });
+      }
+
+      if (lastWishBtn) {
+        lastWishBtn.addEventListener('click', function () {
+          clearInterval(typingTimer);
+          secretBox.classList.add('show');
+          dropStage.cla
