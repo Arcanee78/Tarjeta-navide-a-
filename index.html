@@ -180,10 +180,12 @@
       justify-content: center;
       align-items: center;
       gap: 16px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     .medal-pill {
+      display: inline-block;
+      margin-top: 8px;
       background: linear-gradient(135deg, #ffd66b, #c98d1a);
       color: #2c1e1e;
       font-family: 'Montserrat', sans-serif;
@@ -338,7 +340,7 @@
         <div class="line"><span class="label">DE:</span><span>Remy</span></div>
 
         <div class="badge-wrap">
-          <button class="wish-btn" id="openWishBtn" type="button">✦ One last wish, Zev</button>
+          <button class="wish-btn" id="openWishBtn" type="button">✦ pide un deseo, Zev</button>
         </div>
 
         <div class="greeting">Feliz Navidad, Zev</div>
@@ -357,7 +359,7 @@
         <p class="body-text">
           Feliz Navidad, Zev. Gracias por tu amistad y por las coincidencias que terminaron convirtiéndose en algo que vale la pena conservar.
         </p>
-        <p class="sign">— Remy.</p>
+        <p class="sign">—Remy</p>
         <p class="ps-text">
           <strong>P. D.</strong> No te emociones, Zev. Que hoy me haya puesto sentimental no significa que me caigas mejor; sigues siendo igual de insoportable que cuando te conocí. Aunque, por alguna razón que todavía no pienso investigar, aquí seguimos. Qué mala suerte la mía.
         </p>
@@ -369,7 +371,7 @@
 
         <div class="gift-box" id="giftBox">
           <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;color:#8e1418;margin-bottom:8px;">
-            DETALLE EXTRA DE REMY PARA ZEV
+            OBSEQUIO NAVIDEÑO EXTRA DE REMY PARA ZEV
           </div>
           <div class="gift-stage" id="giftStage">
             <button class="boom-box-btn" id="boomBoxBtn" type="button">
@@ -381,15 +383,15 @@
                 <circle cx="72" cy="62" r="4.5" fill="#2c1e1e" />
                 <path d="M46 78 Q60 70 74 78" fill="none" stroke="#2c1e1e" stroke-width="4.5" stroke-linecap="round" />
               </svg>
-              <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;color:#8e1418;">Pide un deseo · Toca</div>
+              <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;color:#8e1418;">¡A punto de explotar! Toca</div>
             </button>
             <div class="bouquet-wrap" id="bouquetWrap">
               <div class="drop-row">
-                <svg width="78" height="78" viewBox="0 0 80 80" aria-label="Mandarina">
+                <svg width="82" height="82" viewBox="0 0 80 80" aria-label="Mandarina">
                   <circle cx="40" cy="44" r="26" fill="#ff9f1c" stroke="#b85d00" stroke-width="3" />
                   <path d="M40 18 Q46 8 56 13 Q48 21 40 18 Z" fill="#3a9d5d" />
                 </svg>
-                <svg width="78" height="78" viewBox="0 0 80 80" aria-label="Medalla">
+                <svg width="82" height="82" viewBox="0 0 80 80" aria-label="Medalla">
                   <polygon points="22,6 36,6 42,30 28,30" fill="#8e1418" />
                   <polygon points="58,6 44,6 38,30 52,30" fill="#6d0b14" />
                   <circle cx="40" cy="51" r="22" fill="#ffd66b" stroke="#9e6708" stroke-width="3.5" />
@@ -426,7 +428,7 @@
 
   <div class="wish-modal" id="wishModal">
     <div class="wish-card">
-      <h2 style="margin:0 0 10px;color:#f5c85c;">✦ One last wish, Zev</h2>
+      <h2 style="margin:0 0 10px;color:#f5c85c;">✦ Pide un deseo, Zev</h2>
       <textarea id="wishInput" placeholder="Escribe tu deseo..."></textarea>
       <textarea id="noteInput">Y hablando en serio, me alegra que nuestros caminos se hayan cruzado. No soy de decir estas cosas a menudo, pero te tengo un aprecio enorme y espero que la vida te devuelva un poco de todo lo bueno que das, no pierdas esa manera tan tuya de hacer más llevaderos los días, aunque a veces seas un dolor de cabeza, supongo que no todo puede ser perfecto.</textarea>
       <div class="wish-actions">
