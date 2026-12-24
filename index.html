@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz Navidad, Zev</title>
+  <title>Feliz Navidad, Zev — de Remy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -37,34 +37,34 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 40;
+      z-index: 90;
     }
 
     .wrap {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       margin: 0 auto;
-      padding: 20px 14px 48px;
+      padding: 20px 14px 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
     }
 
-    /* Carta: oculta cuando el sobre está cerrado */
+    /* Hoja de la carta: oculta al inicio, visible al abrir */
     .letter-panel {
       display: none;
       width: 100%;
-      z-index: 5;
+      z-index: 10;
     }
 
-    .wrap.open .letter-panel {
+    .wrap.is-open .letter-panel {
       display: block;
-      animation: riseLetter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: riseLetter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes riseLetter {
-      from { opacity: 0; transform: translateY(36px) scale(0.97); }
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -73,7 +73,8 @@
       padding: 20px 18px 24px;
       color: var(--ink-dark);
       border-radius: 12px;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38);
+      border: 1.5px solid rgba(245, 200, 92, 0.55);
     }
 
     .title {
@@ -120,28 +121,28 @@
       font-size: 31px;
       font-weight: 700;
       color: var(--ink-red);
-      margin: 4px 0;
+      margin: 4px 0 8px;
     }
 
     .body-text {
       font-size: 20px;
-      line-height: 1.25;
-      margin: 0 0 8px;
+      line-height: 1.28;
+      margin: 0 0 9px;
     }
 
     .sign {
       text-align: right;
       font-size: 22px;
       color: var(--ink-red);
-      margin: 0;
+      margin: 6px 0 0;
     }
 
     .ps-text {
-      margin-top: 8px;
+      margin-top: 10px;
       padding-top: 8px;
       border-top: 1px dashed rgba(142, 20, 24, 0.25);
       font-size: 18.5px;
-      line-height: 1.24;
+      line-height: 1.25;
       color: var(--ink-dark);
     }
 
@@ -173,7 +174,7 @@
     .boom-box-btn.exploded { display: none; }
 
     .bouquet-wrap { display: none; }
-    .bouquet-wrap.show { display: block; animation: popIn 0.5s ease forwards; }
+    .bouquet-wrap.show { display: block; animation: popIn 0.45s ease forwards; }
 
     .drop-row {
       display: flex;
@@ -201,20 +202,20 @@
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.6); }
+      from { opacity: 0; transform: scale(0.75); }
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* Sobre cerrado bien visible al cargar */
+    /* Sobre cerrado */
     .envelope-stage {
       position: relative;
       width: 100%;
       height: 310px;
-      margin-top: 28px;
+      margin-top: 24px;
     }
 
-    .wrap.open .envelope-stage {
-      height: 190px;
+    .wrap.is-open .envelope-stage {
+      height: 120px;
       margin-top: 0;
     }
 
@@ -223,10 +224,11 @@
       inset: 56px 0 0;
       background: var(--env-back);
       border-radius: 14px;
-      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.38);
+      pointer-events: none;
     }
 
-    .wrap.open .envelope-back { inset: 0; }
+    .wrap.is-open .envelope-back { inset: 0; }
 
     .envelope-flap {
       position: absolute;
@@ -234,16 +236,11 @@
       height: 155px;
       background: var(--env-flap);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transition: transform 0.55s ease;
       z-index: 3;
       pointer-events: none;
     }
 
-    .wrap.open .envelope-flap {
-      transform: rotateX(175deg);
-      z-index: 1;
-    }
+    .wrap.is-open .envelope-flap { display: none; }
 
     .envelope-front {
       position: absolute;
@@ -256,20 +253,28 @@
       pointer-events: none;
     }
 
+    .wrap.is-open .envelope-front { display: none; }
+
+    /* Botón de sello encima de TODO para que siempre abra */
     .seal-btn {
       position: absolute;
       left: 50%;
       top: 198px;
       transform: translate(-50%, -50%);
-      width: 92px;
-      height: 92px;
+      width: 102px;
+      height: 102px;
       border: none;
       background: transparent;
       cursor: pointer;
-      z-index: 6;
+      z-index: 50;
+      touch-action: manipulation;
     }
 
-    .wrap.open .seal-btn { top: 120px; }
+    .wrap.is-open .seal-btn {
+      top: 60px;
+      width: 78px;
+      height: 78px;
+    }
 
     .hint {
       text-align: center;
@@ -281,12 +286,12 @@
     .wish-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 50;
+      z-index: 100;
     }
 
     .wish-modal.active { display: flex; }
@@ -304,7 +309,7 @@
 
     .wish-card textarea {
       width: 100%;
-      min-height: 68px;
+      min-height: 72px;
       border-radius: 10px;
       border: 1px solid var(--gold);
       background: rgba(255, 255, 255, 0.08);
@@ -333,14 +338,14 @@
   <canvas id="fxCanvas"></canvas>
 
   <div class="wrap" id="wrap">
-    <section class="letter-panel" id="letter">
+    <section class="letter-panel" id="letter" hidden>
       <article class="stamp-card">
         <h1 class="title">FELIZ NAVIDAD</h1>
         <div class="line"><span class="label">PARA:</span><span>Zev</span></div>
         <div class="line"><span class="label">DE:</span><span>Remy</span></div>
 
         <div class="badge-wrap">
-          <button class="wish-btn" id="openWishBtn" type="button">✦ pide un deseo, Zev</button>
+          <button class="wish-btn" id="openWishBtn" type="button">✦ One last wish, Zev</button>
         </div>
 
         <div class="greeting">Feliz Navidad, Zev</div>
@@ -359,7 +364,7 @@
         <p class="body-text">
           Feliz Navidad, Zev. Gracias por tu amistad y por las coincidencias que terminaron convirtiéndose en algo que vale la pena conservar.
         </p>
-        <p class="sign">—Remy</p>
+        <p class="sign">— Remy.</p>
         <p class="ps-text">
           <strong>P. D.</strong> No te emociones, Zev. Que hoy me haya puesto sentimental no significa que me caigas mejor; sigues siendo igual de insoportable que cuando te conocí. Aunque, por alguna razón que todavía no pienso investigar, aquí seguimos. Qué mala suerte la mía.
         </p>
@@ -371,7 +376,7 @@
 
         <div class="gift-box" id="giftBox">
           <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;color:#8e1418;margin-bottom:8px;">
-            OBSEQUIO NAVIDEÑO EXTRA DE REMY PARA ZEV
+            DETALLE EXTRA DE REMY PARA ZEV
           </div>
           <div class="gift-stage" id="giftStage">
             <button class="boom-box-btn" id="boomBoxBtn" type="button">
@@ -383,7 +388,7 @@
                 <circle cx="72" cy="62" r="4.5" fill="#2c1e1e" />
                 <path d="M46 78 Q60 70 74 78" fill="none" stroke="#2c1e1e" stroke-width="4.5" stroke-linecap="round" />
               </svg>
-              <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;color:#8e1418;">¡A punto de explotar! Toca</div>
+              <div style="font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;color:#8e1418;">Pide un deseo · Toca</div>
             </button>
             <div class="bouquet-wrap" id="bouquetWrap">
               <div class="drop-row">
@@ -409,7 +414,7 @@
       <div class="envelope-flap"></div>
       <div class="envelope-front"></div>
 
-      <button class="seal-btn" id="sealBtn" type="button" aria-label="Abrir sobre">
+      <button class="seal-btn" id="sealBtn" type="button" aria-label="Abrir o cerrar carta">
         <svg id="sealStar" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="44" fill="#9c1419" stroke="#f5c85c" stroke-width="3.5" />
           <polygon points="50,18 59,38 81,40 64,55 69,77 50,65 31,77 36,55 19,40 41,38" fill="#ffd66b" />
@@ -428,7 +433,7 @@
 
   <div class="wish-modal" id="wishModal">
     <div class="wish-card">
-      <h2 style="margin:0 0 10px;color:#f5c85c;">✦ Pide un deseo, Zev</h2>
+      <h2 style="margin:0 0 10px;color:#f5c85c;">✦ One last wish, Zev</h2>
       <textarea id="wishInput" placeholder="Escribe tu deseo..."></textarea>
       <textarea id="noteInput">Y hablando en serio, me alegra que nuestros caminos se hayan cruzado. No soy de decir estas cosas a menudo, pero te tengo un aprecio enorme y espero que la vida te devuelva un poco de todo lo bueno que das, no pierdas esa manera tan tuya de hacer más llevaderos los días, aunque a veces seas un dolor de cabeza, supongo que no todo puede ser perfecto.</textarea>
       <div class="wish-actions">
@@ -439,123 +444,134 @@
   </div>
 
   <script>
-    const wrap = document.getElementById('wrap');
-    const sealBtn = document.getElementById('sealBtn');
-    const sealStar = document.getElementById('sealStar');
-    const sealTree = document.getElementById('sealTree');
-    const hint = document.getElementById('hint');
-    const openWishBtn = document.getElementById('openWishBtn');
-    const wishModal = document.getElementById('wishModal');
-    const closeWishBtn = document.getElementById('closeWishBtn');
-    const sendWishBtn = document.getElementById('sendWishBtn');
-    const wishInput = document.getElementById('wishInput');
-    const noteInput = document.getElementById('noteInput');
-    const replyBox = document.getElementById('replyBox');
-    const savedWish = document.getElementById('savedWish');
-    const savedNote = document.getElementById('savedNote');
-    const giftBox = document.getElementById('giftBox');
-    const giftStage = document.getElementById('giftStage');
-    const boomBoxBtn = document.getElementById('boomBoxBtn');
-    const bouquetWrap = document.getElementById('bouquetWrap');
+    (function () {
+      var wrap = document.getElementById('wrap');
+      var letter = document.getElementById('letter');
+      var sealBtn = document.getElementById('sealBtn');
+      var sealStar = document.getElementById('sealStar');
+      var sealTree = document.getElementById('sealTree');
+      var hint = document.getElementById('hint');
+      var openWishBtn = document.getElementById('openWishBtn');
+      var wishModal = document.getElementById('wishModal');
+      var closeWishBtn = document.getElementById('closeWishBtn');
+      var sendWishBtn = document.getElementById('sendWishBtn');
+      var wishInput = document.getElementById('wishInput');
+      var noteInput = document.getElementById('noteInput');
+      var replyBox = document.getElementById('replyBox');
+      var savedWish = document.getElementById('savedWish');
+      var savedNote = document.getElementById('savedNote');
+      var giftBox = document.getElementById('giftBox');
+      var giftStage = document.getElementById('giftStage');
+      var boomBoxBtn = document.getElementById('boomBoxBtn');
+      var bouquetWrap = document.getElementById('bouquetWrap');
 
-    const canvas = document.getElementById('fxCanvas');
-    const ctx = canvas.getContext('2d');
-    let isOpen = false, audioCtx = null, particles = [], petals = [];
+      var canvas = document.getElementById('fxCanvas');
+      var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+      var isOpen = false;
+      var lastToggleTs = 0;
+      var audioCtx = null;
+      var particles = [];
+      var petals = [];
 
-    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
-    resize(); addEventListener('resize', resize);
-
-    function playStarChime() {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const now = audioCtx.currentTime;
-      [1046.5, 1318.5, 1567.98, 2093.0].forEach((freq, i) => {
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = 'sine';
-        const t = now + i * 0.065;
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(0.09, t + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(t); osc.stop(t + 0.58);
-      });
-    }
-
-    function spawnBurst() {
-      const rect = giftStage.getBoundingClientRect();
-      const ox = rect.width ? rect.left + rect.width / 2 : innerWidth / 2;
-      const oy = rect.height ? rect.top + rect.height / 2 : innerHeight / 2;
-      const colors = ['#ffd66b', '#ff6b6b', '#7be3b5', '#8ec5ff'];
-      for (let i = 0; i < 65; i++) {
-        const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5;
-        particles.push({ x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: colors[i % 4] });
+      function resize() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth || 360;
+        canvas.height = window.innerHeight || 640;
       }
-      const pColors = ['#ff758f', '#ff4d6d', '#ffb3c1', '#ffd6e0'];
-      for (let i = 0; i < 40; i++) {
-        petals.push({
-          x: ox + (Math.random() - 0.5) * 50,
-          y: oy,
-          vx: (Math.random() - 0.5) * 5,
-          vy: -2 - Math.random() * 4,
-          rot: Math.random() * 6,
-          life: 1,
-          c: pColors[i % 4]
-        });
-      }
-    }
+      resize();
+      window.addEventListener('resize', resize);
 
-    (function loop() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter(p => p.life > 0);
-      particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= 0.02;
-        ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
-      });
-      petals = petals.filter(pt => pt.life > 0);
-      petals.forEach(pt => {
-        pt.x += pt.vx * 0.6; pt.y += pt.vy; pt.vy = Math.min(pt.vy + 0.08, 2.4); pt.rot += 0.08; pt.life -= 0.008;
-        ctx.save(); ctx.globalAlpha = Math.max(pt.life, 0); ctx.translate(pt.x, pt.y); ctx.rotate(pt.rot);
-        ctx.fillStyle = pt.c; ctx.beginPath(); ctx.ellipse(0, 0, 6, 3.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      });
+      function playStarChime() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var now = audioCtx.currentTime;
+          var freqs = [1046.5, 1318.5, 1567.98, 2093.0];
+          for (var i = 0; i < freqs.length; i++) {
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = 'sine';
+            var t = now + i * 0.065;
+            osc.frequency.setValueAtTime(freqs[i], t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(0.09, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.58);
+          }
+        } catch (e) {}
+      }
+
+      function spawnBurst() {
+        var rect = giftStage ? giftStage.getBoundingClientRect() : null;
+        var ox = rect && rect.width ? rect.left + rect.width / 2 : (canvas ? canvas.width / 2 : 180);
+        var oy = rect && rect.height ? rect.top + rect.height / 2 : (canvas ? canvas.height / 2 : 320);
+        var colors = ['#ffd66b', '#ff6b6b', '#7be3b5', '#8ec5ff'];
+        for (var i = 0; i < 65; i++) {
+          var a = Math.random() * Math.PI * 2;
+          var sp = 2 + Math.random() * 5;
+          particles.push({ x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: colors[i % 4] });
+        }
+        var pColors = ['#ff758f', '#ff4d6d', '#ffb3c1', '#ffd6e0'];
+        for (var j = 0; j < 40; j++) {
+          petals.push({
+            x: ox + (Math.random() - 0.5) * 50,
+            y: oy,
+            vx: (Math.random() - 0.5) * 5,
+            vy: -2 - Math.random() * 4,
+            rot: Math.random() * 6,
+            life: 1,
+            c: pColors[j % 4]
+          });
+        }
+      }
+
+      function loop() {
+        if (ctx && canvas) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          var nextP = [];
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= 0.02;
+            if (p.life > 0) {
+              ctx.globalAlpha = Math.max(p.life, 0);
+              ctx.fillStyle = p.c;
+              ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+              nextP.push(p);
+            }
+          }
+          particles = nextP;
+
+          var nextPt = [];
+          for (var j = 0; j < petals.length; j++) {
+            var pt = petals[j];
+            pt.x += pt.vx * 0.6; pt.y += pt.vy; pt.vy = Math.min(pt.vy + 0.08, 2.4); pt.rot += 0.08; pt.life -= 0.008;
+            if (pt.life > 0) {
+              ctx.save();
+              ctx.globalAlpha = Math.max(pt.life, 0);
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(pt.rot);
+              ctx.fillStyle = pt.c;
+              ctx.beginPath(); ctx.ellipse(0, 0, 6, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+              nextPt.push(pt);
+            }
+          }
+          petals = nextPt;
+        }
+        requestAnimationFrame(loop);
+      }
       requestAnimationFrame(loop);
-    })();
 
-    sealBtn.addEventListener('click', () => {
-      isOpen = !isOpen;
-      wrap.classList.toggle('open', isOpen);
-      sealStar.style.display = isOpen ? 'none' : 'block';
-      sealTree.style.display = isOpen ? 'block' : 'none';
-      hint.textContent = isOpen ? 'Toca el pino para guardar el sobre' : 'Toca la estrella para abrir el sobre';
-      if (isOpen) playStarChime();
-    });
+      function toggleCard(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        var now = Date.now();
+        if (now - lastToggleTs < 220) return;
+        lastToggleTs = now;
 
-    openWishBtn.addEventListener('click', () => { wishModal.classList.add('active'); playStarChime(); wishInput.focus(); });
-    closeWishBtn.addEventListener('click', () => wishModal.classList.remove('active'));
-
-    function explodeBox() {
-      boomBoxBtn.classList.add('exploded');
-      bouquetWrap.classList.add('show');
-      playStarChime();
-      spawnBurst();
-    }
-    boomBoxBtn.addEventListener('click', explodeBox);
-
-    sendWishBtn.addEventListener('click', () => {
-      savedWish.textContent = `✦ Deseo: "${wishInput.value.trim() || 'Paz y alegría.'}"`;
-      savedNote.textContent = `🎄 Nota: "${noteInput.value.trim() || 'Feliz Navidad.'}"`;
-      replyBox.classList.add('show');
-      wishModal.classList.remove('active');
-      giftBox.classList.add('show');
-      boomBoxBtn.classList.remove('exploded');
-      bouquetWrap.classList.remove('show');
-      playStarChime();
-      spawnBurst();
-      setTimeout(explodeBox, 1400);
-    });
-  </script>
-</body>
-</html>
+        isOpen = !isOpen;
+        wrap.classList.toggle('is-open', is
