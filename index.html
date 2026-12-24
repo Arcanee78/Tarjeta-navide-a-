@@ -307,12 +307,7 @@
     }
 
     .star-blink {
-      animation: starBlink 1.5s infinite ease-in-out;
-    }
-
-    @keyframes starBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
+      opacity: 1;
     }
 
     .hint {
@@ -616,24 +611,4 @@
             if (idx % 14 === 0) spawnMagicSparkles(secretBox.getBoundingClientRect());
             if (idx >= SERIOUS_MESSAGE.length) {
               clearInterval(typingTimer);
-              var r = secretBox.getBoundingClientRect();
-              spawnStarsBurst(canvas ? canvas.width / 2 : 180, r.top + 30, 32);
-            }
-          }, 28);
-        }, false);
-      }
-
-      if (orangeWishBtn) {
-        orangeWishBtn.addEventListener('click', function () {
-          dropStage.classList.remove('show');
-          void dropStage.offsetWidth;
-          dropStage.classList.add('show');
-          playSparkleChime();
-          var r = orangeWishBtn.getBoundingClientRect();
-          spawnStarsBurst(r.left + r.width / 2, r.top, 42);
-        }, false);
-      }
-    })();
-  </script>
-</body>
-</html>
+  
